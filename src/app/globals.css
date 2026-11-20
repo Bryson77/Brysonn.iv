@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-dm-serif), Georgia, serif;
+  --font-body: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-creative: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Surface palettes */
+  --home-bg: #fafaf7;
+  --home-ink: #111111;
+  --home-muted: #5c5c57;
+  --home-rule: rgba(17, 17, 17, 0.12);
+  --home-accent: #0f4c5c;
+
+  --cr-dark: #0b0706;
+  --cr-red: #e5241d;
+  --cr-paper: #f6efea;
+  --cr-ink: #14100e;
+  --cr-muted: #6b5e58;
+
+  --dev-bg: #000000;
+  --dev-surface: #0a0a0a;
+  --dev-ink: #ffffff;
+  --dev-muted: #8c8c8c;
+  --dev-rule: rgba(255, 255, 255, 0.12);
+  --dev-accent: #c8a252;
+
+  /* Centralised typography scale */
+  --text-display: clamp(3rem, 6.2vw, 5.5rem);
+  --text-page-title: clamp(2.4rem, 4.6vw, 4rem);
+  --text-section: clamp(1.85rem, 3.1vw, 2.75rem);
+  --text-heading-sm: clamp(1.375rem, 2vw, 1.75rem);
+  --text-subheading: 1.0625rem;
+  --text-body: 1rem;
+  --text-supporting: 0.9375rem;
+  --text-nav: 0.875rem;
+  --text-button: 0.8125rem;
+  --text-caption: 0.8125rem;
+  --text-meta: 0.75rem;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  font-style: normal;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Centralised typographic roles */
+.type-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+}
+
+.type-page-title {
+  font-family: var(--font-display);
+  font-size: var(--text-page-title);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.type-section {
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.type-heading-sm {
+  font-family: var(--font-display);
+  font-size: var(--text-heading-sm);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+.type-subheading {
+  font-family: var(--font-body);
+  font-size: var(--text-subheading);
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.type-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.7;
+}
+
+.type-supporting {
+  font-family: var(--font-body);
+  font-size: var(--text-supporting);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.65;
+}
+
+.type-nav {
+  font-family: var(--font-body);
+  font-size: var(--text-nav);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.25;
+}
+
+.type-button {
+  font-family: var(--font-body);
+  font-size: var(--text-button);
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.2;
+}
+
+.type-caption {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.55;
+}
+
+.type-meta {
+  font-family: var(--font-body);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  background: #111111;
+  color: #fafaf7;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  transition-property: top;
+  transition-duration: 180ms;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition-property: transform;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-underline::after {
+    transition-duration: 0.01ms;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}

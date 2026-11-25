@@ -8,7 +8,7 @@ import { buildPageMetadata, buildResumeGraph } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Resume",
   description:
-    "Curriculum Vitae and Resume of Bryson Mabilo, software developer, founder of Cohryn and Estavo, creator of Saktus, and AWS SBG TUT Marketing and Event Lead.",
+    "Curriculum Vitae and Resume of Bryson Mabilo, computer science student, founder of Cohryn and Estavo, creator of Saktus, and AWS SBG TUT Marketing and Event Lead.",
   path: "/resume",
 });
 

@@ -59,7 +59,7 @@ export function DeveloperExperience() {
           <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-14 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="type-meta text-[#E5241D]">
-                Software Developer · Founder · {OWNER.certification}
+                Computer Science Student · Founder · {OWNER.certification}
               </p>
 
               <h1 className="type-display mt-5 text-[#111111]">
@@ -72,9 +72,9 @@ export function DeveloperExperience() {
 
               <div className="type-body mt-7 max-w-xl space-y-4 text-[#404045]">
                 <p>
-                  I&apos;m a software developer and founder focused on building
-                  practical software, designing solid application systems, and
-                  taking them cleanly into production.
+                  I&apos;m a computer science student and founder focused on
+                  building practical software, designing solid application
+                  systems, and taking them cleanly into production.
                 </p>
                 <p>
                   I founded Cohryn and Estavo, and built Saktus. Most of my

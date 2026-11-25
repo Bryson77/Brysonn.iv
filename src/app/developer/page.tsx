@@ -7,7 +7,7 @@ import { buildDeveloperGraph, buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Developer Portfolio",
   description:
-    "Software developer and founder portfolio of Bryson Mabilo, featuring engineering capabilities, technical stack, and live platforms including Cohryn, Hooked by Mel, Estavo, and Saktus.",
+    "Developer portfolio of Bryson Mabilo, computer science student and founder, featuring engineering capabilities, technical stack, and live platforms including Cohryn, Hooked by Mel, Estavo, and Saktus.",
   path: "/developer",
   image: PORTRAIT_ASSETS.developerHero.src
     ? {

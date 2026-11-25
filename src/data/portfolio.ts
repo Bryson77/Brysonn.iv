@@ -195,7 +195,7 @@ export const OWNER = {
   awsCredential: "AWS Academy Graduate: Cloud Foundations",
   awsStatus: "Working towards AWS Certified Cloud Practitioner",
   availability:
-    "Founder and software developer based in South Africa.",
+    "Founder and computer science student based in South Africa.",
   resume: {
     pdfPath: "/resume/Bryson-Mabilo-Resume.pdf",
     hasUploadedPdf: true,

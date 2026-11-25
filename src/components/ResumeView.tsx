@@ -54,7 +54,7 @@ export function ResumeView({ hasPdf }: { hasPdf: boolean }) {
           <header className="border-b border-[#111111]/12 pb-6">
             <h2 className="type-section">{OWNER.fullName}</h2>
             <p className="type-supporting mt-2 text-[#5C5C57]">
-              Founder &amp; Software Developer · {OWNER.certification}
+              Founder &amp; Computer Science Student · {OWNER.certification}
             </p>
             <div className="type-caption mt-4 flex flex-wrap gap-4 text-[#111111]">
               <span>{OWNER.email}</span>
@@ -70,8 +70,8 @@ export function ResumeView({ hasPdf }: { hasPdf: boolean }) {
           <section className="mt-10">
             <h3 className="type-heading-sm text-[#111111]">Profile</h3>
             <p className="type-supporting mt-3 max-w-2xl text-[#333330]">
-              Founder of Cohryn and Estavo, creator of Saktus, and full-stack
-              software developer based in South Africa. I build and ship
+              Founder of Cohryn and Estavo, creator of Saktus, and computer
+              science student based in South Africa. I build and ship
               multi-tenant e-commerce infrastructure, residential estate SaaS,
               relational databases, and cloud deployments on Cloudflare and AWS,
               alongside a separate creative practice under @{OWNER.handle}.

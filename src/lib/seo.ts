@@ -99,7 +99,7 @@ export function buildPageMetadata({
         url: canonicalUrl(DEFAULT_OG_IMAGE),
         width: 1200,
         height: 630,
-        alt: `${OWNER.fullName} | Founder & Software Developer`,
+        alt: `${OWNER.fullName} | Founder & Computer Science Student`,
       };
 
   return {
@@ -139,9 +139,9 @@ export function buildPersonSchema() {
     alternateName: `@${OWNER.handle}`,
     url: canonicalUrl("/"),
     image: absoluteAssetUrl(PORTRAIT_ASSETS.homeHero.src || "/assets/portraits/bryson-hero.jpg"),
-    jobTitle: "Founder & Software Developer",
+    jobTitle: "Founder & Computer Science Student",
     description:
-      "South African founder and full-stack software developer focused on agentic-driven development, multi-tenant SaaS, e-commerce infrastructure, relational databases, and cloud deployments across Cohryn, Estavo, and Saktus.",
+      "South African founder and computer science student focused on agentic-driven development, multi-tenant SaaS, e-commerce infrastructure, relational databases, and cloud deployments across Cohryn, Estavo, and Saktus.",
     email: `mailto:${OWNER.contactEmail}`,
     address: {
       "@type": "PostalAddress",
@@ -225,9 +225,9 @@ export function buildHomeGraph() {
         "@type": "WebPage",
         "@id": `${canonicalUrl("/")}#webpage`,
         url: canonicalUrl("/"),
-        name: "Bryson Mabilo | Founder & Software Developer",
+        name: "Bryson Mabilo | Founder & Computer Science Student",
         description:
-          "Software developer and founder focused on agentic-driven development across Cohryn, Hooked by Mel, Estavo, and Saktus, alongside a creative studio under @brysonn.iv.",
+          "Computer science student and founder focused on agentic-driven development across Cohryn, Hooked by Mel, Estavo, and Saktus, alongside a creative studio under @brysonn.iv.",
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": PERSON_ID },
         inLanguage: "en-ZA",
@@ -481,7 +481,7 @@ export function buildResumeGraph() {
         url,
         name: "Resume | Bryson Mabilo",
         description:
-          "Curriculum Vitae and Resume of Bryson Mabilo, software developer, founder of Cohryn and Estavo, and creator of Saktus.",
+          "Curriculum Vitae and Resume of Bryson Mabilo, computer science student, founder of Cohryn and Estavo, and creator of Saktus.",
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": PERSON_ID },
         dateModified: CONTENT_LAST_MODIFIED.resume,

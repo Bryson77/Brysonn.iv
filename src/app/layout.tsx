@@ -40,11 +40,11 @@ const bingVerification = process.env.BING_SITE_VERIFICATION?.trim();
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Bryson Mabilo | Founder & Software Developer",
+    default: "Bryson Mabilo | Founder & Computer Science Student",
     template: "%s | Bryson Mabilo",
   },
   description:
-    "Bryson Mabilo is a software developer and founder focused on agentic-driven development across Cohryn (powering Hooked by Mel), Estavo, and Saktus, with a separate creative studio under @brysonn.iv.",
+    "Bryson Mabilo is a computer science student and founder focused on agentic-driven development across Cohryn (powering Hooked by Mel), Estavo, and Saktus, with a separate creative studio under @brysonn.iv.",
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
@@ -52,9 +52,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Bryson Mabilo | Founder & Software Developer",
+    title: "Bryson Mabilo | Founder & Computer Science Student",
     description:
-      "Bryson Mabilo is a software developer and founder focused on agentic-driven development across Cohryn (powering Hooked by Mel), Estavo, and Saktus, with a separate creative studio under @brysonn.iv.",
+      "Bryson Mabilo is a computer science student and founder focused on agentic-driven development across Cohryn (powering Hooked by Mel), Estavo, and Saktus, with a separate creative studio under @brysonn.iv.",
     url: SITE_URL,
     siteName: SITE_NAME,
     locale: "en_ZA",
@@ -64,15 +64,15 @@ export const metadata: Metadata = {
         url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Bryson Mabilo | Founder & Software Developer",
+        alt: "Bryson Mabilo | Founder & Computer Science Student",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bryson Mabilo | Founder & Software Developer",
+    title: "Bryson Mabilo | Founder & Computer Science Student",
     description:
-      "Software developer and founder focused on agentic-driven development across Cohryn, Estavo, and Saktus, plus a creative studio under @brysonn.iv.",
+      "Computer science student and founder focused on agentic-driven development across Cohryn, Estavo, and Saktus, plus a creative studio under @brysonn.iv.",
     images: [DEFAULT_OG_IMAGE],
   },
   robots: {

@@ -18,7 +18,7 @@ import { SiteNavigation } from "@/components/SiteNavigation";
 export const metadata: Metadata = buildPageMetadata({
   title: "About",
   description:
-    "About Bryson Mabilo, founder of Cohryn and Estavo, creator of Saktus, and full-stack software developer based in South Africa. AWS Academy Cloud Foundations, Cisco CCNA: Introduction to Networks, working towards AWS Certified Cloud Practitioner.",
+    "About Bryson Mabilo, founder of Cohryn and Estavo, creator of Saktus, and computer science student based in South Africa. AWS Academy Cloud Foundations, Cisco CCNA: Introduction to Networks, working towards AWS Certified Cloud Practitioner.",
   path: "/about",
   type: "profile",
   image: PORTRAIT_ASSETS.aboutEditorial.src
@@ -47,7 +47,7 @@ export default function AboutPage() {
           <div className="lg:col-span-7">
             <p className="type-meta text-[#0F4C5C]">About</p>
             <h1 className="type-page-title mt-5 text-[#111111]">
-              Founder &amp; Software Developer
+              Founder &amp; Computer Science Student
             </h1>
 
             <div className="type-body mt-10 max-w-xl space-y-5 text-[#5C5C57]">
@@ -56,7 +56,7 @@ export default function AboutPage() {
                 <strong className="font-medium text-[#111111]">
                   {OWNER.fullName}
                 </strong>
-                , a founder and full-stack software developer based in{" "}
+                , a founder and computer science student based in{" "}
                 {OWNER.location}.
               </p>
               <p>

@@ -323,7 +323,7 @@ async function main() {
     {
       q: "2. What does Bryson Mabilo do?",
       path: "/",
-      patterns: [/software developer/i, /agentic-driven/i, /Creative Studio/i],
+      patterns: [/computer science student/i, /agentic-driven/i, /Creative Studio/i],
     },
     {
       q: "3. What technologies does Bryson work with?",

@@ -25,17 +25,17 @@ export function HomeExperience() {
           <div className="mx-auto my-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-12 py-6 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-5 lg:pr-4">
               <p className="type-meta mb-5 text-[#0F4C5C]">
-                Founder · Software Developer · Agentic-Driven Development
+                Founder · Computer Science Student · Agentic-Driven Development
               </p>
 
               <h1 className="type-display text-[#111111]">Bryson Mabilo</h1>
 
               <div className="type-body mt-8 max-w-md space-y-4 text-[#111111]">
                 <p>
-                  I&apos;m a software developer and founder who builds with an
-                  agentic-driven workflow, pairing clear technical specs and AI
-                  coding agents with solid system architecture to ship reliable
-                  software.
+                  I&apos;m a computer science student and founder who builds
+                  with an agentic-driven workflow, pairing clear technical specs
+                  and AI coding agents with solid system architecture to ship
+                  reliable software.
                 </p>
                 <p>
                   My work is backed by live products in production: I founded
@@ -99,7 +99,7 @@ export function HomeExperience() {
 
           <div className="mx-auto flex w-full max-w-[1440px] flex-col items-start justify-between gap-4 border-t border-[#111111]/12 pt-5 sm:flex-row sm:items-center">
             <p className="type-caption text-[#5C5C57]">
-              South Africa · Founder &amp; Software Developer
+              South Africa · Founder &amp; Computer Science Student
             </p>
 
             <div className="type-caption flex flex-wrap items-center gap-6 font-medium text-[#111111]">

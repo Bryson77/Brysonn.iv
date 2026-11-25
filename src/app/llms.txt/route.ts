@@ -14,7 +14,7 @@ export function GET() {
   const lines: string[] = [
     `# ${OWNER.fullName}`,
     "",
-    `> Official portfolio of ${OWNER.fullName}, a founder and full-stack software developer based in ${OWNER.location}, focused on agentic-driven development, multi-tenant SaaS, e-commerce infrastructure, relational databases, and cloud deployments on Cloudflare and AWS. Also operates a separate creative practice under @${OWNER.handle}.`,
+    `> Official portfolio of ${OWNER.fullName}, a founder and computer science student based in ${OWNER.location}, focused on agentic-driven development, multi-tenant SaaS, e-commerce infrastructure, relational databases, and cloud deployments on Cloudflare and AWS. Also operates a separate creative practice under @${OWNER.handle}.`,
     "",
     "## Core Pages",
     `- [Home](${canonicalUrl("/")}): Overview of Bryson Mabilo, agentic-driven engineering workflow, and flagship software platforms.`,

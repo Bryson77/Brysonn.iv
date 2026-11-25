@@ -168,6 +168,8 @@ export function buildPersonSchema() {
       "Supabase",
       "Multi-Tenant SaaS",
       "E-Commerce Infrastructure",
+      "ESP32",
+      "Mini Electronics",
     ],
     memberOf: {
       "@type": "Organization",
@@ -195,7 +197,7 @@ export function buildWebsiteSchema() {
     url: canonicalUrl("/"),
     name: `${OWNER.fullName} Portfolio`,
     description:
-      "Official developer and creative portfolio of Bryson Mabilo, featuring Cohryn, Hooked by Mel, Estavo, Saktus, and Bryson Studio.",
+      "Official developer and creative portfolio of Bryson Mabilo, featuring Cohryn, Hooked by Mel, Estavo, Saktus, Neudanii, and Bryson Studio.",
     inLanguage: "en-ZA",
     publisher: { "@id": PERSON_ID },
   };
@@ -286,7 +288,7 @@ export function buildDeveloperGraph() {
         url,
         name: "Developer Portfolio | Bryson Mabilo",
         description:
-          "Engineering capabilities, technical stack, verified credentials, and live software platforms including Cohryn, Hooked by Mel, Estavo, and Saktus.",
+          "Engineering capabilities, technical stack, verified credentials, and live software platforms including Cohryn, Hooked by Mel, Estavo, Saktus, and Neudanii.",
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": PERSON_ID },
         inLanguage: "en-ZA",
@@ -314,7 +316,8 @@ export function buildDeveloperProjectGraph(product: DevProductData) {
     ? absoluteAssetUrl(product.screens[0].slot.src)
     : canonicalUrl(DEFAULT_OG_IMAGE);
 
-  const isStorefront = product.slug === "hooked-by-mel";
+  const isStorefront =
+    product.slug === "hooked-by-mel" || product.slug === "neudanii";
 
   const projectEntity = isStorefront
     ? {

@@ -6,6 +6,7 @@ import { ArrowUpRight, Download, Link2 } from "lucide-react";
 import {
   CREDENTIALS,
   DEV_APPROACH_PILLARS,
+  DEV_HARDWARE_LEARNING,
   DEV_PRODUCTS,
   DEV_SKILLS,
   DEV_TECH_GROUPS,
@@ -47,6 +48,7 @@ export function DeveloperExperience() {
     "hooked-by-mel": 0,
     estavo: 0,
     saktus: 0,
+    neudanii: 0,
   });
 
   return (
@@ -77,13 +79,15 @@ export function DeveloperExperience() {
                   systems, and taking them cleanly into production.
                 </p>
                 <p>
-                  I founded Cohryn and Estavo, and built Saktus. Most of my
-                  work focuses on multi-tenant SaaS platforms, e-commerce
+                  I founded Cohryn and Estavo, built Saktus, and engineered web
+                  platforms for Hooked by Mel and Neudanii. Most of my work
+                  focuses on multi-tenant SaaS platforms, e-commerce
                   infrastructure, web apps, and cloud systems.
                 </p>
                 <p>
                   I work across application development, relational databases,
-                  API integrations, system architecture, and cloud deployment.
+                  API integrations, system architecture, and cloud deployment,
+                  and recently started exploring ESP32 and mini electronics.
                   Day to day, I build with TypeScript, Next.js, React, React
                   Native, PostgreSQL, Supabase, Cloudflare, and AWS.
                 </p>
@@ -116,7 +120,7 @@ export function DeveloperExperience() {
                 </a>
               </div>
 
-              <div className="mt-12 grid max-w-2xl grid-cols-2 gap-6 border-t border-[#111111]/12 pt-6 sm:grid-cols-4">
+              <div className="mt-12 grid max-w-3xl grid-cols-2 gap-6 border-t border-[#111111]/12 pt-6 sm:grid-cols-3 lg:grid-cols-5">
                 {DEV_PRODUCTS.map((p) => (
                   <a
                     key={p.slug}
@@ -255,27 +259,75 @@ export function DeveloperExperience() {
                   <p className="type-meta text-[#404045] sm:col-span-4">
                     {group.discipline}
                   </p>
-                  <ul className="grid grid-cols-1 gap-x-10 gap-y-6 sm:col-span-8 sm:grid-cols-2">
-                    {group.items.map((tech) => (
-                      <li
-                        key={`${group.discipline}-${tech.name}`}
-                        className="flex items-start gap-3.5"
-                      >
-                        <TechBrandMark
-                          id={tech.id}
-                          className="mt-0.5 h-5 w-5 shrink-0 text-[#E5241D]"
-                        />
-                        <div>
-                          <p className="type-supporting font-medium text-[#111111]">
-                            {tech.name}
-                          </p>
-                          <p className="type-caption mt-1 text-[#404045]">
-                            {tech.role}
-                          </p>
+                  <div className="sm:col-span-8">
+                    <ul className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
+                      {group.items.map((tech) => (
+                        <li
+                          key={`${group.discipline}-${tech.name}`}
+                          className="flex items-start gap-3.5"
+                        >
+                          <TechBrandMark
+                            id={tech.id}
+                            className="mt-0.5 h-5 w-5 shrink-0 text-[#E5241D]"
+                          />
+                          <div>
+                            <p className="type-supporting font-medium text-[#111111]">
+                              {tech.name}
+                            </p>
+                            <p className="type-caption mt-1 text-[#404045]">
+                              {tech.role}
+                            </p>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {group.discipline === "Hardware & Embedded" ? (
+                      <div className="mt-6 grid grid-cols-1 gap-4 border-t border-[#111111]/10 pt-5 sm:grid-cols-12 sm:items-center">
+                        <div className="border border-[#111111]/15 bg-[#111111] p-3 sm:col-span-7">
+                          <img
+                            src={resolveMediaUrl(
+                              DEV_HARDWARE_LEARNING.boardSvg.src
+                            )}
+                            alt={DEV_HARDWARE_LEARNING.boardSvg.alt}
+                            width={1024}
+                            height={512}
+                            loading="lazy"
+                            className="h-auto w-full object-contain"
+                          />
                         </div>
-                      </li>
-                    ))}
-                  </ul>
+                        <div className="flex items-center gap-4 sm:col-span-5">
+                          <div className="w-20 shrink-0 border border-[#111111]/15 bg-[#F5F5F5]">
+                            <AssetFrame
+                              slot={DEV_HARDWARE_LEARNING.benchPhoto}
+                              surface="home"
+                              aspectClassName="aspect-[3/4]"
+                              imageClassName="object-cover"
+                              sizes="80px"
+                            />
+                          </div>
+                          <div>
+                            <p className="type-meta text-[#E5241D]">
+                              {DEV_HARDWARE_LEARNING.status}
+                            </p>
+                            <p className="type-caption mt-1 text-[#404045]">
+                              ESP-WROOM-32 pinout &amp; bench setup.
+                            </p>
+                            <a
+                              href="#project-hardware-learning"
+                              className="type-button link-underline mt-2 inline-flex items-center gap-1 text-[#111111]"
+                            >
+                              <span>View learning lab</span>
+                              <ArrowUpRight
+                                className="h-3.5 w-3.5"
+                                aria-hidden="true"
+                              />
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    ) : null}
+                  </div>
                 </div>
               ))}
             </div>
@@ -578,6 +630,83 @@ export function DeveloperExperience() {
                   </div>
                 );
               })}
+
+              <article
+                id="project-hardware-learning"
+                className="scroll-mt-24 border-t border-[#111111]/12 pt-20 sm:pt-24"
+              >
+                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+                  <div className="lg:col-span-5">
+                    <span className="type-meta inline-block border border-[#E5241D]/30 bg-[#E5241D]/8 px-2.5 py-0.5 text-[#E5241D]">
+                      {DEV_HARDWARE_LEARNING.status}
+                    </span>
+                    <h3 className="type-section mt-4 text-[#111111]">
+                      {DEV_HARDWARE_LEARNING.title}
+                    </h3>
+                    <p className="type-body mt-4 max-w-md text-[#404045]">
+                      {DEV_HARDWARE_LEARNING.tagline}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col justify-between gap-5 lg:col-span-6 lg:col-start-7">
+                    <p className="type-body max-w-xl text-[#404045]">
+                      {DEV_HARDWARE_LEARNING.summary}
+                    </p>
+                    <p className="type-meta text-[#404045]">
+                      {DEV_HARDWARE_LEARNING.stack.join(" · ")}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+                  <figure className="lg:col-span-5">
+                    <div className="border border-[#111111]/15 bg-[#F5F5F5]">
+                      {DEV_HARDWARE_LEARNING.benchVideoSrc ? (
+                        <video
+                          poster={resolveMediaUrl(
+                            DEV_HARDWARE_LEARNING.benchPhoto.src || ""
+                          )}
+                          src={resolveMediaUrl(
+                            DEV_HARDWARE_LEARNING.benchVideoSrc
+                          )}
+                          playsInline
+                          muted
+                          loop
+                          controls
+                          className="aspect-[3/4] w-full object-cover"
+                        />
+                      ) : (
+                        <AssetFrame
+                          slot={DEV_HARDWARE_LEARNING.benchPhoto}
+                          surface="home"
+                          aspectClassName="aspect-[3/4]"
+                          imageClassName="object-cover"
+                          sizes="(max-width: 1024px) 92vw, 38vw"
+                        />
+                      )}
+                    </div>
+                    <figcaption className="type-caption mt-3 text-[#404045]">
+                      {DEV_HARDWARE_LEARNING.benchPhoto.label}
+                    </figcaption>
+                  </figure>
+
+                  <figure className="lg:col-span-7">
+                    <div className="border border-[#111111]/15 bg-[#111111] p-6 sm:p-10">
+                      <img
+                        src={resolveMediaUrl(DEV_HARDWARE_LEARNING.boardSvg.src)}
+                        alt={DEV_HARDWARE_LEARNING.boardSvg.alt}
+                        width={1024}
+                        height={512}
+                        loading="lazy"
+                        className="h-auto w-full object-contain"
+                      />
+                    </div>
+                    <figcaption className="type-caption mt-3 text-[#404045]">
+                      Espressif ESP-WROOM-32 development board reference
+                    </figcaption>
+                  </figure>
+                </div>
+              </article>
             </div>
           </div>
         </section>

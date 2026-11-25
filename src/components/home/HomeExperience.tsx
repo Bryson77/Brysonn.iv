@@ -198,7 +198,7 @@ export function HomeExperience() {
                 <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#111111]/12 pt-6">
                   <div className="type-caption flex items-center gap-2.5 text-[#404045]">
                     <CohrynBrandMark size={22} />
-                    <span>Cohryn × Hooked by Mel · Estavo · Saktus</span>
+                    <span>Cohryn × Hooked by Mel · Estavo · Saktus · Neudanii</span>
                   </div>
                   <Link
                     href="/developer"

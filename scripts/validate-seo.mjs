@@ -19,6 +19,7 @@ const EXPECTED_PUBLIC_PATHS = [
   "/developer/hooked-by-mel",
   "/developer/estavo",
   "/developer/saktus",
+  "/developer/neudanii",
   "/creative",
   "/creative/visual-identity-systems",
   "/creative/editorial-print-posters",
@@ -328,7 +329,7 @@ async function main() {
     {
       q: "3. What technologies does Bryson work with?",
       path: "/developer",
-      patterns: [/TypeScript/i, /Next\.js/i, /PostgreSQL/i, /Supabase/i, /Cloudflare/i, /AWS/i],
+      patterns: [/TypeScript/i, /Next\.js/i, /PostgreSQL/i, /Supabase/i, /Cloudflare/i, /AWS/i, /ESP32/i, /Mini Electronics/i],
     },
     {
       q: "4. What cloud computing experience does Bryson have?",
@@ -353,7 +354,7 @@ async function main() {
     {
       q: "8. What projects has Bryson Mabilo built?",
       path: "/developer",
-      patterns: [/Cohryn/i, /Hooked by Mel/i, /Estavo/i, /Saktus/i],
+      patterns: [/Cohryn/i, /Hooked by Mel/i, /Estavo/i, /Saktus/i, /Neudanii/i],
     },
     {
       q: "9. What is Bryson's role in each project?",

@@ -99,7 +99,7 @@ export interface CreativePhotoItem {
 }
 
 export interface DevProductData {
-  slug: "cohryn" | "estavo" | "saktus" | "hooked-by-mel";
+  slug: "cohryn" | "estavo" | "saktus" | "hooked-by-mel" | "neudanii";
   name: string;
   category: string;
   systemLayer?: string;
@@ -125,7 +125,7 @@ export interface DevProductData {
   challengesAndLessons?: string[];
   outcome?: string;
   linkedProject?: {
-    slug: "cohryn" | "estavo" | "saktus" | "hooked-by-mel";
+    slug: "cohryn" | "estavo" | "saktus" | "hooked-by-mel" | "neudanii";
     name: string;
     relation: string;
     summary: string;
@@ -389,6 +389,22 @@ export const DEV_SKILLS: DevSkillItem[] = [
       "Development workflow automation",
     ],
   },
+  {
+    area: "Embedded & Mini Electronics",
+    summary:
+      "Learning and experimenting with ESP32 microcontrollers, breadboards, and compact mini electronics circuits.",
+    icons: [
+      { id: "esp32", label: "ESP32" },
+      { id: "electronics", label: "Mini Electronics" },
+      { id: "api", label: "Connected Devices" },
+    ],
+    capabilities: [
+      "Learning ESP32 microcontroller basics, pinouts, and Wi-Fi/BLE features",
+      "Hands-on breadboard wiring and simple mini electronics circuits",
+      "Experimenting with basic components, LEDs, and sensor modules",
+      "Exploring how small hardware builds connect to web apps and APIs",
+    ],
+  },
 ];
 
 export const DEV_TECH_GROUPS: TechGroup[] = [
@@ -519,6 +535,21 @@ export const DEV_TECH_GROUPS: TechGroup[] = [
         id: "api",
         name: "Third-party APIs",
         role: "External platform and service integrations.",
+      },
+    ],
+  },
+  {
+    discipline: "Hardware & Embedded",
+    items: [
+      {
+        id: "esp32",
+        name: "ESP32",
+        role: "Exploring Wi-Fi and Bluetooth microcontrollers through hands-on learning and early experiments.",
+      },
+      {
+        id: "electronics",
+        name: "Mini Electronics",
+        role: "Learning breadboard prototyping, basic circuits, and compact electronic components.",
       },
     ],
   },
@@ -963,7 +994,134 @@ export const DEV_PRODUCTS: DevProductData[] = [
       },
     ],
   },
+  {
+    slug: "neudanii",
+    name: "Neudanii",
+    category: "Bespoke Couture Storefront & Brand Site",
+    tagline:
+      "A custom brand site and one-of-one couture archive deployed on Cloudflare Workers with R2 edge image delivery.",
+    year: "2026",
+    role: "Developer & Designer",
+    summary:
+      "I designed and built Neudanii's web presence for a South African one-of-one bespoke couture label focused on handcrafted, sustainable garments.",
+    secondarySummary:
+      "Built with Next.js 15 and React 19 on Cloudflare Workers via OpenNext, serving archive photography from Cloudflare R2 with edge Image Transformations and Resend commission enquiries, plus server-side Cohryn API proxy routes ready for upcoming drops.",
+    liveUrl: "https://neudanii.online",
+    liveLabel: "neudanii.online",
+    logoPath: "/assets/projects/neudanii/logo.jpg",
+    stack: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Cloudflare Workers",
+      "Cloudflare R2",
+      "OpenNext",
+      "Resend",
+    ],
+    hasVerifiedDetails: true,
+    overview:
+      "Neudanii is a custom Next.js 15 brand site and storefront architecture for a South African bespoke couture label. It showcases one-of-one archive pieces through a Cloudflare R2 media pipeline with on-the-fly AVIF/WebP edge transformations, handles custom commission enquiries through Resend, and includes edge-proxied Cohryn commerce routes prepared for upcoming ready-to-wear releases.",
+    problem:
+      "Bespoke fashion labels need high-resolution lookbook photography to load quickly on mobile without losing visual quality or exposing backend commerce credentials in browser code.",
+    productDecisions: [
+      "Built a custom Next.js 15 and React 19 App Router site tailored to Neudanii's dark editorial aesthetic.",
+      "Hosted lookbook and archive imagery in Cloudflare R2 behind the media.neudanii.online custom domain.",
+      "Integrated Cloudflare Image Transformations (/cdn-cgi/image) to serve resized AVIF and WebP variants at the edge.",
+      "Built server-side /api/* proxy routes for Cohryn product catalogue, checkout, and order tracking so API keys stay off the client.",
+      "Implemented Resend email delivery for custom garment commission enquiries.",
+      "Deployed the application on Cloudflare Workers using OpenNext.",
+    ],
+    engineeringApproach: [
+      {
+        area: "R2 Media & Edge Image Pipeline",
+        detail:
+          "Uploaded archive photography to a dedicated Cloudflare R2 bucket behind media.neudanii.online and routed image requests through a CDN helper with Cloudflare Image Transformations for automatic format negotiation and responsive sizing.",
+      },
+      {
+        area: "Edge-Proxied Commerce Architecture",
+        detail:
+          "Implemented Next.js server routes under /api/products, /api/checkout, /api/track, and /api/storefront-content to proxy Cohryn API requests from the Worker runtime without exposing merchant credentials to the browser.",
+      },
+    ],
+    outcome:
+      "Live at neudanii.online with the brand showcase, 1/1 archive gallery served via Cloudflare R2 and Image Transformations, and commission enquiries active while ready-to-wear drops are prepared.",
+    screens: [
+      {
+        id: "neudanii-home",
+        label: "Neudanii Home",
+        viewport: "Desktop",
+        caption: "Live bespoke couture landing page at neudanii.online",
+        slot: {
+          src: "/assets/projects/neudanii/desktop.png",
+          alt: "Neudanii bespoke couture website desktop screenshot",
+          width: 1440,
+          height: 900,
+          dropPath: "public/assets/projects/neudanii/desktop.png",
+          label: "Neudanii Home",
+        },
+      },
+      {
+        id: "neudanii-shop",
+        label: "Shop Neudanii",
+        viewport: "Desktop",
+        caption:
+          "Storefront vault and custom commission entry at neudanii.online/shop",
+        slot: {
+          src: "/assets/projects/neudanii/shop-desktop.png",
+          alt: "Neudanii shop page desktop screenshot",
+          width: 1440,
+          height: 900,
+          dropPath: "public/assets/projects/neudanii/shop-desktop.png",
+          label: "Shop Neudanii",
+        },
+      },
+    ],
+  },
 ];
+
+export interface DevHardwareLearningData {
+  id: string;
+  title: string;
+  status: string;
+  tagline: string;
+  summary: string;
+  boardSvg: {
+    src: string;
+    alt: string;
+  };
+  benchPhoto: AssetSlot;
+  benchVideoSrc: string | null;
+  stack: string[];
+}
+
+export const DEV_HARDWARE_LEARNING: DevHardwareLearningData = {
+  id: "hardware-learning",
+  title: "ESP32 & Mini Electronics",
+  status: "Learning & Experiments",
+  tagline:
+    "Starting out with ESP32 microcontrollers, breadboards, and hands-on mini electronics.",
+  summary:
+    "Alongside web and cloud engineering, I started learning how ESP32 development boards and small electronic circuits work through hands-on bench experiments.",
+  boardSvg: {
+    src: "/assets/hardware/esp32-wroom-32.svg",
+    alt: "Espressif ESP-WROOM-32 development board pinout diagram",
+  },
+  benchPhoto: {
+    src: "/assets/hardware/esp32-learning-bench.jpg",
+    alt: "Powered ESP32 development board connected via USB beside jumper wires, breadboard, and starter sensor components",
+    width: 1500,
+    height: 2000,
+    dropPath: "public/assets/hardware/esp32-learning-bench.jpg",
+    label: "Early ESP32 & Mini Electronics Bench Setup",
+  },
+  benchVideoSrc: null,
+  stack: [
+    "ESP32",
+    "ESP-WROOM-32",
+    "Breadboard Prototyping",
+    "Mini Electronics",
+  ],
+};
 
 export const CREATIVE_WEB_WORKS: CreativeWebWorkItem[] = [
   {

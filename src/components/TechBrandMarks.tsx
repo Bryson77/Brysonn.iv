@@ -21,7 +21,9 @@ export type TechId =
   | "architecture"
   | "git"
   | "github"
-  | "ai";
+  | "ai"
+  | "esp32"
+  | "electronics";
 
 export function CohrynBrandMark({
   size = 28,
@@ -258,6 +260,27 @@ export function TechBrandMark({
           <rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" strokeWidth="1.5" />
           <path d="M9.5 9.5H14.5V14.5H9.5V9.5Z" stroke="currentColor" strokeWidth="1.3" />
           <path d="M9 3V6M15 3V6M9 18V21M15 18V21M3 9H6M3 15H6M18 9H21M18 15H21" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+      );
+    case "esp32":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className} {...props}>
+          <rect x="6.5" y="7" width="11" height="11" rx="1.8" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M9.5 4.2C11 3 13 3 14.5 4.2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+          <path d="M9.8 11.5C11 10.4 13 10.4 14.2 11.5M10.9 13.4C11.5 12.8 12.5 12.8 13.1 13.4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+          <circle cx="12" cy="15.2" r="0.8" fill="currentColor" />
+          <path d="M4 10H6.5M4 12.5H6.5M4 15H6.5M17.5 10H20M17.5 12.5H20M17.5 15H20M10 18V20.5M14 18V20.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+      );
+    case "electronics":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className} {...props}>
+          <circle cx="4.5" cy="12" r="1.8" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="19.5" cy="12" r="1.8" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M6.3 12H8.2L9.4 9L11.2 15L13 9L14.8 15L16 12H17.7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M9 18.5H15" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+          <circle cx="7.5" cy="18.5" r="1" fill="currentColor" />
+          <circle cx="16.5" cy="18.5" r="1" fill="currentColor" />
         </svg>
       );
   }

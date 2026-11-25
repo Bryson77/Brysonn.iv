@@ -18,7 +18,7 @@ const QUICK_ROUTES = [
   {
     href: "/developer",
     title: "Developer Portfolio",
-    subtitle: "Cohryn, Hooked by Mel, Estavo, Saktus, and technical stack",
+    subtitle: "Cohryn, Hooked by Mel, Estavo, Saktus, Neudanii, and technical stack",
   },
   {
     href: "/creative",

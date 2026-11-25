@@ -3,21 +3,39 @@ import Link from "next/link";
 import { ArrowUpRight, Award, Download } from "lucide-react";
 import {
   ABOUT_PERSONAL_PHOTOS,
+  CREDENTIALS,
   OWNER,
   PORTRAIT_ASSETS,
 } from "@/data/portfolio";
+import { resolveMediaUrl } from "@/lib/media";
+import { buildAboutGraph, buildPageMetadata } from "@/lib/seo";
 import { AssetFrame } from "@/components/AssetFrame";
+import { CredentialDisplay } from "@/components/CredentialDisplay";
+import { JsonLd } from "@/components/JsonLd";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNavigation } from "@/components/SiteNavigation";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About",
   description:
-    "About Bryson Mabilo — Founder of Cohryn and Estavo, creator of Saktus, and full-stack software developer based in South Africa, working towards AWS Certified Cloud Practitioner.",
-};
+    "About Bryson Mabilo, founder of Cohryn and Estavo, creator of Saktus, and full-stack software developer based in South Africa. AWS Academy Cloud Foundations, Cisco CCNA: Introduction to Networks, working towards AWS Certified Cloud Practitioner.",
+  path: "/about",
+  type: "profile",
+  image: PORTRAIT_ASSETS.aboutEditorial.src
+    ? {
+        url: PORTRAIT_ASSETS.aboutEditorial.src,
+        width: PORTRAIT_ASSETS.aboutEditorial.width,
+        height: PORTRAIT_ASSETS.aboutEditorial.height,
+        alt: PORTRAIT_ASSETS.aboutEditorial.alt,
+      }
+    : undefined,
+});
 
 export default function AboutPage() {
   return (
-    <div className="min-h-dvh bg-[#FAFAF7] text-[#111111]">
+    <>
+      <JsonLd data={buildAboutGraph()} />
+      <div className="min-h-dvh bg-[#FFFFFF] text-[#111111]">
       <SiteNavigation variant="home" />
 
       <main
@@ -34,7 +52,7 @@ export default function AboutPage() {
 
             <div className="type-body mt-10 max-w-xl space-y-5 text-[#5C5C57]">
               <p>
-                I am{" "}
+                I&apos;m{" "}
                 <strong className="font-medium text-[#111111]">
                   {OWNER.fullName}
                 </strong>
@@ -42,26 +60,26 @@ export default function AboutPage() {
                 {OWNER.location}.
               </p>
               <p>
-                I build and operate software products from database architecture
-                to production deployment — working primarily across TypeScript,
-                Next.js, React Native, PostgreSQL, Supabase, Cloudflare and AWS.
+                I build and run software products from database design through
+                to production deployment, working mostly with TypeScript,
+                Next.js, React Native, PostgreSQL, Supabase, Cloudflare, and
+                AWS.
               </p>
               <p>
-                I am the founder of{" "}
+                I founded{" "}
                 <strong className="font-medium text-[#111111]">Cohryn</strong>,
                 a multi-tenant e-commerce platform powering{" "}
                 <strong className="font-medium text-[#111111]">
                   Hooked by Mel
                 </strong>
-                &apos;s live storefront, and founder of{" "}
+                &apos;s live storefront, as well as{" "}
                 <strong className="font-medium text-[#111111]">Estavo</strong>, a
-                residential estate management B2B SaaS platform. I also created{" "}
+                B2B SaaS platform for residential estates. I also built{" "}
                 <strong className="font-medium text-[#111111]">Saktus</strong>,
-                a student study web application used by 40 active students.
+                a student study web app used by 40 active students.
               </p>
               <p>
-                Alongside building software, I maintain a creative side that
-                lives in its own dedicated space in the{" "}
+                Outside of software, I run a separate creative practice in the{" "}
                 <Link
                   href="/creative"
                   className="link-underline font-medium text-[#111111]"
@@ -101,14 +119,26 @@ export default function AboutPage() {
             <h2 className="type-section text-[#111111]">Background</h2>
           </div>
           <div className="lg:col-span-7 lg:col-start-6">
-            <p className="type-body max-w-xl text-[#5C5C57]">
-              I serve in marketing and event leadership at the{" "}
-              <strong className="font-medium text-[#111111]">
-                AWS Student Builder Group at Tshwane University of Technology
-              </strong>
-              , contributing to student engagement around cloud computing,
-              software development and emerging technologies.
-            </p>
+            <div className="flex max-w-2xl flex-col gap-5 sm:flex-row sm:items-start">
+              <img
+                src={resolveMediaUrl(
+                  "/assets/credentials/aws-sbg-core-team-badge.png"
+                )}
+                alt="AWS Student Builder Group Core Team Member official badge"
+                width={88}
+                height={88}
+                loading="lazy"
+                className="h-[88px] w-[88px] shrink-0 border border-[#111111]/12 object-cover"
+              />
+              <p className="type-body max-w-xl text-[#5C5C57]">
+                I&apos;m the {OWNER.awsRole} for the{" "}
+                <strong className="font-medium text-[#111111]">
+                  AWS Student Builder Group at Tshwane University of Technology
+                </strong>
+                , where I help organise student workshops and events around
+                cloud computing, software development, and emerging tech.
+              </p>
+            </div>
 
             <dl className="mt-8 grid max-w-xl grid-cols-1 gap-6 border-t border-[#111111]/12 pt-6 sm:grid-cols-2">
               <div>
@@ -132,13 +162,27 @@ export default function AboutPage() {
             <div className="mt-8">
               <Link
                 href={OWNER.resume.route}
-                className="type-button inline-flex items-center gap-2 bg-[#111111] px-5 py-2.5 text-[#FAFAF7] transition-colors hover:bg-[#0F4C5C]"
+                className="type-button inline-flex items-center gap-2 bg-[#111111] px-5 py-2.5 text-[#FFFFFF] transition-colors hover:bg-[#0F4C5C]"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Download Resume</span>
               </Link>
             </div>
           </div>
+        </section>
+
+        {/* Certifications */}
+        <section className="mt-24 border-t border-[#111111]/12 pt-16">
+          <div className="max-w-2xl pb-12">
+            <p className="type-meta text-[#0F4C5C]">Verified Credentials</p>
+            <h2 className="type-section mt-3 text-[#111111]">Certifications</h2>
+            <p className="type-supporting mt-4 text-[#5C5C57]">
+              Verified cloud and networking certifications, shown as issued.
+            </p>
+          </div>
+          <CredentialDisplay
+            items={CREDENTIALS.filter((c) => c.imageFormat === "certificate")}
+          />
         </section>
 
         {/* Areas of Practice */}
@@ -174,8 +218,9 @@ export default function AboutPage() {
                   Creative Studio
                 </h3>
                 <p className="type-body mt-3 text-[#5C5C57]">
-                  My separate creative practice under @{OWNER.handle} lives
-                  exclusively in the Creative Studio.
+                  Web design, graphic posters, Amapiano DJing, modelling, and
+                  event photography under @{OWNER.handle} live in their own
+                  Creative Studio.
                 </p>
               </div>
               <Link
@@ -189,37 +234,19 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Closing */}
-        <section className="mt-24 border-t border-[#111111]/12 pt-16">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <p className="type-meta text-[#5C5C57]">
-                Let&apos;s Work Together
-              </p>
-            </div>
-            <div className="lg:col-span-7 lg:col-start-6">
-              <h2 className="type-section max-w-xl text-[#111111]">
-                I build practical software products and enjoy working with teams
-                that value clean engineering and solid execution.
-              </h2>
-              <div className="mt-7 flex flex-wrap items-center gap-6">
-                <a
-                  href={`mailto:${OWNER.email}`}
-                  className="link-underline type-button text-[#0F4C5C]"
-                >
-                  {OWNER.email}
-                </a>
-                <Link
-                  href="/contact"
-                  className="link-underline type-button text-[#111111]"
-                >
-                  Let&apos;s Connect
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
-    </div>
+
+      <SiteFooter
+        variant="light"
+        scope="all"
+        id="contact"
+        eyebrow="Let's Work Together"
+        heading="Have a project or booking in mind?"
+        description={[
+          "I build practical software products with agentic-driven development and enjoy working with teams that value clean engineering and solid execution.",
+        ]}
+      />
+      </div>
+    </>
   );
 }

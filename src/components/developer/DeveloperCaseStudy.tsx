@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Download, Link2 } from "lucide-react";
 import { OWNER, type DevProductData } from "@/data/portfolio";
 import { resolveMediaUrl } from "@/lib/media";
 import { AssetFrame } from "@/components/AssetFrame";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNavigation } from "@/components/SiteNavigation";
 import { CohrynBrandMark } from "@/components/TechBrandMarks";
 
@@ -34,7 +35,7 @@ export function DeveloperCaseStudy({
     { id: "role", title: "Role & Ownership", show: true },
     {
       id: "decisions",
-      title: "Architecture Highlights",
+      title: "Engineering Contributions",
       show: Boolean(product.productDecisions?.length),
     },
     {
@@ -80,7 +81,7 @@ export function DeveloperCaseStudy({
   }, [product.slug]);
 
   return (
-    <div className="min-h-dvh bg-[#FAFAF7] text-[#111111]">
+    <div className="min-h-dvh bg-[#FFFFFF] text-[#111111]">
       <SiteNavigation variant="home" />
 
       <main
@@ -89,7 +90,7 @@ export function DeveloperCaseStudy({
       >
         <Link
           href="/developer"
-          className="type-caption inline-flex items-center gap-2 text-[#5C5C57] transition-colors hover:text-[#0F4C5C]"
+          className="type-caption inline-flex items-center gap-2 text-[#404045] transition-colors hover:text-[#E5241D]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Developer Portfolio</span>
@@ -109,13 +110,18 @@ export function DeveloperCaseStudy({
                 className="h-7 w-7 border border-[#111111]/15 bg-white object-contain p-0.5"
               />
             ) : null}
-            <span className="type-meta text-[#0F4C5C]">
+            <span className="type-meta text-[#E5241D]">
               {product.category} · {product.year}
             </span>
+            {product.systemLayer ? (
+              <span className="type-meta border border-[#E5241D]/30 bg-[#E5241D]/8 px-2.5 py-0.5 text-[#E5241D]">
+                {product.systemLayer}
+              </span>
+            ) : null}
           </div>
 
           <h1 className="type-display mt-5 text-[#111111]">{product.name}</h1>
-          <p className="type-body mt-5 max-w-2xl text-[#5C5C57]">
+          <p className="type-body mt-5 max-w-2xl text-[#404045]">
             {product.tagline}
           </p>
 
@@ -125,15 +131,26 @@ export function DeveloperCaseStudy({
                 href={product.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="type-button inline-flex items-center gap-2 bg-[#111111] px-5 py-2.5 text-[#FAFAF7] transition-colors hover:bg-[#0F4C5C]"
+                className="type-button inline-flex items-center gap-2 bg-[#111111] px-5 py-2.5 text-[#FFFFFF] transition-colors hover:bg-[#E5241D]"
               >
                 <span>Visit {product.liveLabel || product.name}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             ) : null}
+            {product.linkedProject ? (
+              <Link
+                href={`/developer/${product.linkedProject.slug}`}
+                className="type-button inline-flex items-center gap-2 border border-[#E5241D] px-4 py-2.5 text-[#E5241D] transition-colors hover:bg-[#E5241D] hover:text-[#FFFFFF]"
+              >
+                <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>
+                  {product.linkedProject.relation}: {product.linkedProject.name}
+                </span>
+              </Link>
+            ) : null}
             <Link
               href={OWNER.resume.route}
-              className="type-button inline-flex items-center gap-2 border border-[#111111] px-5 py-2.5 text-[#111111] transition-colors hover:bg-[#111111] hover:text-[#FAFAF7]"
+              className="type-button inline-flex items-center gap-2 border border-[#111111] px-5 py-2.5 text-[#111111] transition-colors hover:bg-[#111111] hover:text-[#FFFFFF]"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Download Resume</span>
@@ -145,7 +162,7 @@ export function DeveloperCaseStudy({
         <div className="mt-16 grid grid-cols-1 gap-14 lg:grid-cols-12">
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-24">
-              <p className="type-meta text-[#5C5C57]">Contents</p>
+              <p className="type-meta text-[#404045]">Contents</p>
               <nav aria-label="Project sections" className="mt-5">
                 <ul className="space-y-3 border-l border-[#111111]/15 pl-4">
                   {sections.map((sec) => {
@@ -156,8 +173,8 @@ export function DeveloperCaseStudy({
                           href={`#cs-${sec.id}`}
                           className={`type-nav block transition-colors ${
                             active
-                              ? "font-medium text-[#0F4C5C]"
-                              : "text-[#5C5C57] hover:text-[#111111]"
+                              ? "font-medium text-[#E5241D]"
+                              : "text-[#404045] hover:text-[#111111]"
                           }`}
                         >
                           {sec.title}
@@ -169,11 +186,48 @@ export function DeveloperCaseStudy({
               </nav>
 
               <div className="mt-10 border-t border-[#111111]/12 pt-6">
-                <p className="type-meta text-[#5C5C57]">Technologies</p>
+                <p className="type-meta text-[#404045]">Technologies</p>
                 <p className="type-caption mt-3 text-[#111111]">
                   {product.stack.join(" · ")}
                 </p>
               </div>
+
+              {product.linkedProject ? (
+                <div className="mt-8 border-t border-[#111111]/12 pt-6">
+                  <p className="type-meta inline-flex items-center gap-1.5 text-[#E5241D]">
+                    <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Linked {product.linkedProject.relation}</span>
+                  </p>
+                  <p className="type-subheading mt-2 text-[#111111]">
+                    {product.linkedProject.name}
+                  </p>
+                  <p className="type-caption mt-1.5 text-[#404045]">
+                    {product.linkedProject.summary}
+                  </p>
+                  <div className="type-button mt-4 flex flex-wrap items-center gap-4">
+                    <Link
+                      href={`/developer/${product.linkedProject.slug}`}
+                      className="link-underline text-[#E5241D]"
+                    >
+                      View Case Study
+                    </Link>
+                    {product.linkedProject.liveUrl ? (
+                      <a
+                        href={product.linkedProject.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="link-underline inline-flex items-center gap-1 text-[#111111]"
+                      >
+                        <span>
+                          {product.linkedProject.liveLabel ||
+                            product.linkedProject.liveUrl}
+                        </span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+              ) : null}
             </div>
           </aside>
 
@@ -184,8 +238,13 @@ export function DeveloperCaseStudy({
                 {product.overview}
               </p>
               {product.secondarySummary ? (
-                <p className="type-body mt-4 max-w-2xl text-[#5C5C57]">
+                <p className="type-body mt-4 max-w-2xl text-[#404045]">
                   {product.secondarySummary}
+                </p>
+              ) : null}
+              {product.tertiarySummary ? (
+                <p className="type-body mt-4 max-w-2xl text-[#404045]">
+                  {product.tertiarySummary}
                 </p>
               ) : null}
             </section>
@@ -198,7 +257,7 @@ export function DeveloperCaseStudy({
                 <h2 className="type-section text-[#111111]">
                   Problem &amp; Context
                 </h2>
-                <p className="type-body mt-5 max-w-2xl text-[#5C5C57]">
+                <p className="type-body mt-5 max-w-2xl text-[#404045]">
                   {product.problem}
                 </p>
               </section>
@@ -231,11 +290,17 @@ export function DeveloperCaseStudy({
                 className="scroll-mt-24 border-t border-[#111111]/12 pt-14"
               >
                 <h2 className="type-section text-[#111111]">
-                  Architecture Highlights
+                  Engineering Contributions
                 </h2>
                 <ul className="type-body mt-6 max-w-2xl space-y-4 text-[#111111]">
                   {product.productDecisions.map((item) => (
-                    <li key={item}>— {item}</li>
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-[#E5241D]"
+                      />
+                      <span>{item}</span>
+                    </li>
                   ))}
                 </ul>
               </section>
@@ -255,7 +320,7 @@ export function DeveloperCaseStudy({
                       <h3 className="type-heading-sm text-[#111111]">
                         {item.area}
                       </h3>
-                      <p className="type-supporting mt-3 max-w-2xl text-[#5C5C57]">
+                      <p className="type-supporting mt-3 max-w-2xl text-[#404045]">
                         {item.detail}
                       </p>
                     </div>
@@ -277,15 +342,20 @@ export function DeveloperCaseStudy({
                         slot={screen.slot}
                         surface="home"
                         aspectClassName={
-                          screen.slot.width / screen.slot.height > 1.8
+                          screen.slot.width / screen.slot.height >= 2.16
                             ? "aspect-[1866/843]"
-                            : "aspect-[16/10]"
+                            : screen.slot.width / screen.slot.height > 1.8
+                              ? "aspect-[1919/909]"
+                              : "aspect-[16/10]"
                         }
                         imageClassName="object-cover object-top"
                       />
                     </div>
-                    <figcaption className="type-caption mt-3 text-[#5C5C57]">
-                      {screen.label} — {screen.caption}
+                    <figcaption className="type-caption mt-3 text-[#404045]">
+                      <span className="font-medium text-[#111111]">
+                        {screen.label}:
+                      </span>{" "}
+                      {screen.caption}
                     </figcaption>
                   </figure>
                 ))}
@@ -300,9 +370,15 @@ export function DeveloperCaseStudy({
                 <h2 className="type-section text-[#111111]">
                   Challenges &amp; Lessons
                 </h2>
-                <ul className="type-supporting mt-6 max-w-2xl space-y-4 text-[#5C5C57]">
+                <ul className="type-supporting mt-6 max-w-2xl space-y-4 text-[#404045]">
                   {product.challengesAndLessons.map((lesson) => (
-                    <li key={lesson}>— {lesson}</li>
+                    <li key={lesson} className="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-[#E5241D]"
+                      />
+                      <span>{lesson}</span>
+                    </li>
                   ))}
                 </ul>
               </section>
@@ -317,37 +393,59 @@ export function DeveloperCaseStudy({
                 <p className="type-body mt-5 max-w-2xl text-[#111111]">
                   {product.outcome}
                 </p>
-                {product.featuredClientNote ? (
+                {product.linkedProject ? (
                   <div className="mt-8 border-t border-[#111111]/12 pt-6">
-                    <p className="type-meta text-[#0F4C5C]">Live Storefront</p>
-                    <p className="type-subheading mt-1 text-[#111111]">
-                      {product.featuredClientNote.name}
+                    <p className="type-meta inline-flex items-center gap-1.5 text-[#E5241D]">
+                      <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Linked {product.linkedProject.relation}</span>
                     </p>
-                    <p className="type-supporting mt-1 max-w-xl text-[#5C5C57]">
-                      {product.featuredClientNote.summary}
+                    <p className="type-subheading mt-1.5 text-[#111111]">
+                      {product.linkedProject.name}
                     </p>
-                    <a
-                      href={product.featuredClientNote.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="type-button mt-3 inline-flex items-center gap-1.5 text-[#0F4C5C] underline underline-offset-4 hover:text-[#111111]"
-                    >
-                      <span>{product.featuredClientNote.url}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
+                    <p className="type-supporting mt-1.5 max-w-xl text-[#404045]">
+                      {product.linkedProject.summary}
+                    </p>
+                    <div className="mt-4 flex flex-wrap items-center gap-4">
+                      <Link
+                        href={`/developer/${product.linkedProject.slug}`}
+                        className="type-button inline-flex items-center gap-1.5 bg-[#111111] px-4 py-2 text-[#FFFFFF] transition-colors hover:bg-[#E5241D]"
+                      >
+                        <span>
+                          View {product.linkedProject.name} Case Study
+                        </span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                      {product.linkedProject.liveUrl ? (
+                        <a
+                          href={product.linkedProject.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="type-button inline-flex items-center gap-1.5 text-[#E5241D] underline underline-offset-4 hover:text-[#111111]"
+                        >
+                          <span>
+                            {product.linkedProject.liveLabel ||
+                              product.linkedProject.liveUrl}
+                          </span>
+                          <ArrowUpRight
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      ) : null}
+                    </div>
                   </div>
                 ) : null}
               </section>
             ) : null}
 
             <section className="border-t border-[#111111]/12 pt-14">
-              <p className="type-meta text-[#5C5C57]">Next Project</p>
+              <p className="type-meta text-[#404045]">Next Project</p>
               <Link
                 href={`/developer/${nextProduct.slug}`}
-                className="mt-5 flex items-center justify-between border border-[#111111]/20 p-7 transition-colors hover:border-[#0F4C5C]"
+                className="mt-5 flex items-center justify-between border border-[#111111]/20 p-7 transition-colors hover:border-[#E5241D]"
               >
                 <div>
-                  <p className="type-meta text-[#0F4C5C]">
+                  <p className="type-meta text-[#E5241D]">
                     {nextProduct.category}
                   </p>
                   <p className="type-subheading mt-1 text-[#111111]">
@@ -363,6 +461,17 @@ export function DeveloperCaseStudy({
           </div>
         </div>
       </main>
+
+      <SiteFooter
+        variant="light"
+        scope="developer"
+        id="contact"
+        eyebrow="Let's Connect"
+        heading="Have a project in mind?"
+        description={[
+          "Want to work together on a full-stack product, system architecture, or cloud build? Send a message below.",
+        ]}
+      />
     </div>
   );
 }

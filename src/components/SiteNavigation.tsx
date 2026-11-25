@@ -22,16 +22,16 @@ const NAV_ITEMS = [
 
 const THEME_MAP = {
   home: {
-    header: "border-b border-[#111111]/12 bg-[#FAFAF7]/96 text-[#111111]",
+    header: "border-b border-[#111111]/12 bg-white/96 text-[#111111]",
     brandMuted: "text-[#5C5C57]",
     linkActive: "font-medium text-[#111111]",
     linkIdle: "text-[#5C5C57] hover:text-[#111111]",
-    activeSquare: "bg-[#0F4C5C]",
+    activeIndicator: "bg-[#000000]",
     resumeBtn:
-      "border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-[#FAFAF7]",
+      "border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white",
     menuBtn: "border-[#111111]/25 text-[#111111] hover:border-[#111111]",
     focusRing: "focus-visible:outline-[#0F4C5C]",
-    drawerBg: "bg-[#FAFAF7] text-[#111111]",
+    drawerBg: "bg-white text-[#111111]",
     drawerBorder: "border-[#111111]/12",
     drawerDivide: "divide-[#111111]/12",
     drawerActive: "text-[#0F4C5C]",
@@ -42,7 +42,7 @@ const THEME_MAP = {
     brandMuted: "text-[#B4A69A]",
     linkActive: "font-medium text-[#F6EFEA]",
     linkIdle: "text-[#B4A69A] hover:text-[#F6EFEA]",
-    activeSquare: "bg-[#E5241D]",
+    activeIndicator: "bg-[#F6EFEA]",
     resumeBtn:
       "border-[#F6EFEA]/35 text-[#F6EFEA] hover:border-[#E5241D] hover:bg-[#E5241D] hover:text-white",
     menuBtn: "border-[#F6EFEA]/25 text-[#F6EFEA] hover:border-[#F6EFEA]",
@@ -58,7 +58,7 @@ const THEME_MAP = {
     brandMuted: "text-[#6B5E58]",
     linkActive: "font-medium text-[#14100E]",
     linkIdle: "text-[#6B5E58] hover:text-[#14100E]",
-    activeSquare: "bg-[#E5241D]",
+    activeIndicator: "bg-[#14100E]",
     resumeBtn:
       "border-[#14100E] text-[#14100E] hover:bg-[#14100E] hover:text-[#F6EFEA]",
     menuBtn: "border-[#14100E]/25 text-[#14100E] hover:border-[#14100E]",
@@ -74,7 +74,7 @@ const THEME_MAP = {
     brandMuted: "text-[#8C8C8C]",
     linkActive: "font-medium text-white",
     linkIdle: "text-[#8C8C8C] hover:text-white",
-    activeSquare: "bg-[#C8A252]",
+    activeIndicator: "bg-white",
     resumeBtn:
       "border-white/30 text-white hover:border-[#C8A252] hover:bg-[#C8A252] hover:text-black",
     menuBtn: "border-white/25 text-white hover:border-white",
@@ -123,6 +123,8 @@ export function SiteNavigation({
         : "creativeDark"
       : variant;
   const theme = THEME_MAP[themeKey];
+  const logoTone =
+    themeKey === "creativeDark" || themeKey === "developer" ? "light" : "dark";
 
   return (
     <>
@@ -135,7 +137,7 @@ export function SiteNavigation({
             className={`inline-flex items-center gap-2.5 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 ${theme.focusRing}`}
             aria-label="Bryson Mabilo Home"
           >
-            <BmMonogram className="h-5 w-auto shrink-0" />
+            <BmMonogram tone={logoTone} className="h-6 w-auto shrink-0" />
             <span className={`type-meta hidden sm:inline ${theme.brandMuted}`}>
               {OWNER.fullName}
             </span>
@@ -152,17 +154,17 @@ export function SiteNavigation({
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`type-nav inline-flex items-center gap-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 ${theme.focusRing} ${
+                  className={`type-nav relative inline-flex items-center py-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 ${theme.focusRing} ${
                     active ? theme.linkActive : theme.linkIdle
                   }`}
                 >
+                  <span>{item.label}</span>
                   {active ? (
                     <span
                       aria-hidden="true"
-                      className={`h-1.5 w-1.5 ${theme.activeSquare}`}
+                      className={`absolute inset-x-0 -bottom-0.5 h-[2px] ${theme.activeIndicator}`}
                     />
                   ) : null}
-                  <span>{item.label}</span>
                 </Link>
               );
             })}
@@ -211,7 +213,7 @@ export function SiteNavigation({
           <div
             className={`flex items-center justify-between border-b pb-4 ${theme.drawerBorder}`}
           >
-            <BmMonogram className="h-5 w-auto" />
+            <BmMonogram tone={logoTone} className="h-6 w-auto" />
             <button
               type="button"
               onClick={() => {

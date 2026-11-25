@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CREATIVE_PROJECTS } from "@/data/portfolio";
 import { CreativeCaseStudy } from "@/components/creative/CreativeCaseStudy";
+import { JsonLd } from "@/components/JsonLd";
+import { buildCreativeProjectGraph, buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return CREATIVE_PROJECTS.map((project) => ({ slug: project.slug }));
@@ -15,10 +17,20 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = CREATIVE_PROJECTS.find((p) => p.slug === slug);
   if (!project) return { title: "Creative Work" };
-  return {
-    title: `${project.title} — Creative`,
-    description: project.subtitle,
-  };
+
+  return buildPageMetadata({
+    title: `${project.title} | Creative`,
+    description: `${project.subtitle} ${project.overview}`.slice(0, 158),
+    path: `/creative/${project.slug}`,
+    image: project.coverSlot.src
+      ? {
+          url: project.coverSlot.src,
+          width: project.coverSlot.width,
+          height: project.coverSlot.height,
+          alt: project.coverSlot.alt,
+        }
+      : undefined,
+  });
 }
 
 export default async function CreativeProjectPage({
@@ -33,5 +45,10 @@ export default async function CreativeProjectPage({
   const project = CREATIVE_PROJECTS[idx];
   const nextProject = CREATIVE_PROJECTS[(idx + 1) % CREATIVE_PROJECTS.length];
 
-  return <CreativeCaseStudy project={project} nextProject={nextProject} />;
+  return (
+    <>
+      <JsonLd data={buildCreativeProjectGraph(project)} />
+      <CreativeCaseStudy project={project} nextProject={nextProject} />
+    </>
+  );
 }

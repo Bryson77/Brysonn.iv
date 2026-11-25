@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Link2, Maximize2, X } from "lucide-react";
 import { Flip, gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
 import {
   CREATIVE_PHOTOGRAPHY,
@@ -11,25 +11,30 @@ import {
   OWNER,
 } from "@/data/portfolio";
 import { resolveMediaUrl } from "@/lib/media";
+import type { ContactCategoryId } from "@/data/contact";
 import { AssetFrame } from "@/components/AssetFrame";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNavigation } from "@/components/SiteNavigation";
 
 type CreativeDivision =
   | "All"
   | "Web Design"
   | "Graphic & Poster Design"
-  | "Photography & Videography";
+  | "DJing, Modelling & Photography";
 
 const DIVISIONS: CreativeDivision[] = [
   "All",
   "Web Design",
   "Graphic & Poster Design",
-  "Photography & Videography",
+  "DJing, Modelling & Photography",
 ];
 
 interface LightboxItem {
   id: string;
-  kind: "Web Design" | "Graphic & Poster Design" | "Photography";
+  kind:
+    | "Web Design"
+    | "Graphic & Poster Design"
+    | "DJing, Modelling & Photography";
   title: string;
   subtitle: string;
   src: string;
@@ -46,6 +51,15 @@ export function CreativeExperience() {
   const [selectedWebView, setSelectedWebView] = useState<
     Record<string, "primary" | "secondary">
   >({});
+  const [bookingCategory, setBookingCategory] =
+    useState<ContactCategoryId>("dj-booking");
+
+  const handleBookingSelect = (category: ContactCategoryId) => {
+    setBookingCategory(category);
+    document
+      .getElementById("creative-contact")
+      ?.scrollIntoView({ behavior: "smooth" });
+  };
 
   const rootRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -61,7 +75,7 @@ export function CreativeExperience() {
         id: w.id,
         kind: "Web Design" as const,
         title: w.name,
-        subtitle: `${w.domain} — ${w.discipline}`,
+        subtitle: `${w.domain} · ${w.discipline}`,
         src: activeSlot.src || "",
         width: activeSlot.width,
         height: activeSlot.height,
@@ -79,7 +93,7 @@ export function CreativeExperience() {
     })),
     ...CREATIVE_PHOTOGRAPHY.map((ph) => ({
       id: ph.id,
-      kind: "Photography" as const,
+      kind: "DJing, Modelling & Photography" as const,
       title: ph.label || ph.title,
       subtitle: ph.label ? ph.label : `@${OWNER.handle}`,
       src: ph.src,
@@ -247,7 +261,7 @@ export function CreativeExperience() {
     activeDivision === "All" || activeDivision === "Graphic & Poster Design";
   const showPhoto =
     activeDivision === "All" ||
-    activeDivision === "Photography & Videography";
+    activeDivision === "DJing, Modelling & Photography";
 
   return (
     <div
@@ -257,7 +271,7 @@ export function CreativeExperience() {
       <SiteNavigation variant="creative" isLightSurface={isLightSurface} />
 
       <main id="main-content">
-        {/* HERO — EXPRESSIVE VERMILION HORIZON + DEEP OBSIDIAN */}
+        {/* HERO: EXPRESSIVE VERMILION HORIZON + DEEP OBSIDIAN */}
         <section className="relative flex min-h-[88dvh] flex-col justify-between overflow-hidden bg-[#0B0706] px-5 pb-12 pt-28 sm:px-10">
           <div
             aria-hidden="true"
@@ -273,20 +287,24 @@ export function CreativeExperience() {
             >
               Instagram: {OWNER.socials.instagram.handle}
             </a>
-            <h1 className="mt-5 font-creative text-[clamp(2.4rem,10.5vw,10.5rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.055em] text-[#F6EFEA]">
-              BRYSON
-              <br />
-              STUDIO
-            </h1>
+            <h1 className="sr-only">Bryson Studio</h1>
+            <img
+              src={resolveMediaUrl("/assets/brand/bryson-creative-logo.png")}
+              alt="BRYSON Studio"
+              width={1200}
+              height={514}
+              className="mt-6 h-auto w-full max-w-[460px] sm:max-w-[600px]"
+            />
             <p className="mt-6 font-creative text-lg font-medium tracking-tight text-[#F6EFEA]/90 sm:text-2xl">
-              Web Design, Posters, Photography &amp; DJing
+              Web Design, Posters, DJing, Modelling &amp; Photography
             </p>
           </div>
 
           <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-6 border-t border-[#F6EFEA]/15 pt-7 sm:flex-row sm:items-end">
             <p className="max-w-xl text-base leading-relaxed text-[#F6EFEA] sm:text-lg">
-              Independent creative work across web design, posters, Amapiano
-              DJing, fashion modelling and live event production.
+              An independent creative studio covering web design, graphic
+              posters, Amapiano DJing, fashion modelling, and event photography.
+              Open for bookings and collaborations.
             </p>
             <div className="font-mono text-xs text-[#F6EFEA]/85 sm:text-right">
               <p>
@@ -319,8 +337,9 @@ export function CreativeExperience() {
                   Creative Work
                 </h2>
                 <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#B4A69A]">
-                  Websites, posters, photography and DJ work under @
-                  {OWNER.handle}.
+                  Websites, posters, DJ sets, fashion modelling, and photography
+                  under @{OWNER.handle}. Available for bookings and creative
+                  collaborations.
                 </p>
               </div>
 
@@ -450,6 +469,48 @@ export function CreativeExperience() {
                               </div>
                             ) : null}
 
+                            {site.linkedPlatform ? (
+                              <div className="border border-[#F6EFEA]/15 bg-[#F6EFEA]/[0.04] px-4 py-3">
+                                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E5241D]">
+                                  <span className="inline-flex items-center gap-1.5">
+                                    <Link2
+                                      className="h-3 w-3"
+                                      aria-hidden="true"
+                                    />
+                                    <span>
+                                      {site.linkedPlatform.relation}:{" "}
+                                      {site.linkedPlatform.name}
+                                    </span>
+                                  </span>
+                                </p>
+                                <div className="mt-2 flex flex-wrap items-center gap-4 text-xs">
+                                  <Link
+                                    href={site.linkedPlatform.href}
+                                    className="font-medium text-[#F6EFEA] underline underline-offset-4 transition-colors hover:text-[#E5241D]"
+                                  >
+                                    {site.linkedPlatform.name} Case Study
+                                  </Link>
+                                  {site.linkedPlatform.liveUrl ? (
+                                    <a
+                                      href={site.linkedPlatform.liveUrl}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="inline-flex items-center gap-1 font-mono text-[#B4A69A] transition-colors hover:text-white"
+                                    >
+                                      <span>
+                                        {site.linkedPlatform.liveLabel ||
+                                          site.linkedPlatform.liveUrl}
+                                      </span>
+                                      <ArrowUpRight
+                                        className="h-3 w-3"
+                                        aria-hidden="true"
+                                      />
+                                    </a>
+                                  ) : null}
+                                </div>
+                              </div>
+                            ) : null}
+
                             <div className="flex flex-wrap items-center gap-3 pt-2">
                               <a
                                 href={site.liveUrl}
@@ -489,10 +550,14 @@ export function CreativeExperience() {
                                 surface="creative"
                                 aspectClassName={
                                   activeDesktopSlot.width /
-                                    activeDesktopSlot.height >
-                                  1.8
+                                    activeDesktopSlot.height >=
+                                  2.16
                                     ? "aspect-[1866/843]"
-                                    : "aspect-[16/10]"
+                                    : activeDesktopSlot.width /
+                                          activeDesktopSlot.height >
+                                        1.8
+                                      ? "aspect-[1919/909]"
+                                      : "aspect-[16/10]"
                                 }
                                 imageClassName="object-cover object-top"
                                 sizes="(max-width: 1024px) 92vw, 60vw"
@@ -526,9 +591,18 @@ export function CreativeExperience() {
                         community flyers.
                       </p>
                     </div>
-                    <span className="font-mono text-xs text-[#B4A69A]">
-                      {CREATIVE_POSTERS.length} Original Posters
-                    </span>
+                    <div className="flex flex-wrap items-center gap-4">
+                      <Link
+                        href="/creative/visual-storytelling-campaigns"
+                        className="inline-flex items-center gap-1 font-mono text-xs text-[#F6EFEA] underline underline-offset-4 transition-colors hover:text-[#E5241D]"
+                      >
+                        <span>Campaign Case Study</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                      <span className="font-mono text-xs text-[#B4A69A]">
+                        {CREATIVE_POSTERS.length} Original Posters
+                      </span>
+                    </div>
                   </div>
 
                   <div className="columns-1 gap-x-10 sm:columns-2 lg:columns-3">
@@ -545,7 +619,7 @@ export function CreativeExperience() {
                         >
                           <img
                             src={resolveMediaUrl(poster.src)}
-                            alt={`${poster.title} — ${poster.client}`}
+                            alt={`${poster.title} for ${poster.client}`}
                             width={poster.width}
                             height={poster.height}
                             loading="lazy"
@@ -579,25 +653,98 @@ export function CreativeExperience() {
                 </section>
               ) : null}
 
-              {/* PHOTOGRAPHY, DJING & MODELLING */}
+              {/* DJING, MODELLING & PHOTOGRAPHY */}
               {showPhoto ? (
                 <section
                   data-cr-division="photography"
-                  aria-label="Photography, DJing and Production"
+                  aria-label="DJing, Modelling and Photography"
                   className="space-y-16"
                 >
-                  <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#F6EFEA]/12 pb-5">
+                  <div className="flex flex-wrap items-end justify-between gap-6 border-b border-[#F6EFEA]/12 pb-6">
                     <div>
                       <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#E5241D]">
-                        DJing, Modelling &amp; Production
+                        DJing, Modelling &amp; Photography
                       </p>
                       <h3 className="mt-2 font-creative text-3xl font-bold tracking-tight sm:text-4xl">
-                        Amapiano DJ, Modelling &amp; Production
+                        DJing, Modelling &amp; Photography
                       </h3>
                       <p className="mt-2 max-w-xl text-sm text-[#B4A69A]">
-                        Amapiano DJ sets, modelling for a friend&apos;s fashion
-                        brand and behind-the-scenes live event production.
+                        I&apos;m an Amapiano DJ, fashion model, and
+                        photographer, available for bookings, brand lookbooks,
+                        editorial shoots, and live event coverage.
                       </p>
+                    </div>
+                    <span className="inline-flex items-center gap-2 border border-[#E5241D]/45 bg-[#E5241D]/12 px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#F6EFEA]">
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 rounded-full bg-[#E5241D]"
+                      />
+                      <span>Open for Bookings</span>
+                    </span>
+                  </div>
+
+                  {/* Available For Booking Strip */}
+                  <div className="grid grid-cols-1 divide-y divide-[#F6EFEA]/12 border-y border-[#F6EFEA]/12 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                    <div className="flex flex-col justify-between gap-4 py-6 sm:pr-6">
+                      <div>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#E5241D]">
+                          01 / Amapiano DJ
+                        </p>
+                        <p className="mt-2 text-sm leading-relaxed text-[#D8CCC2]">
+                          Live Amapiano sets for clubs, lounges, campus events
+                          and private bookings.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleBookingSelect("dj-booking")}
+                        className="inline-flex w-fit cursor-pointer items-center gap-1.5 font-mono text-xs text-[#F6EFEA] underline underline-offset-4 transition-colors hover:text-[#E5241D]"
+                      >
+                        <span>Book a DJ Set</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
+
+                    <div className="flex flex-col justify-between gap-4 py-6 sm:px-6">
+                      <div>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#E5241D]">
+                          02 / Fashion Model
+                        </p>
+                        <p className="mt-2 text-sm leading-relaxed text-[#D8CCC2]">
+                          Available for clothing brand lookbooks, streetwear
+                          campaigns and editorial shoots.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleBookingSelect("modelling-shoot")}
+                        className="inline-flex w-fit cursor-pointer items-center gap-1.5 font-mono text-xs text-[#F6EFEA] underline underline-offset-4 transition-colors hover:text-[#E5241D]"
+                      >
+                        <span>Book a Shoot</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
+
+                    <div className="flex flex-col justify-between gap-4 py-6 sm:pl-6">
+                      <div>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#E5241D]">
+                          03 / Photography &amp; Production
+                        </p>
+                        <p className="mt-2 text-sm leading-relaxed text-[#D8CCC2]">
+                          Event photography, behind-the-scenes production
+                          coverage and visual content.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleBookingSelect("photography-production")
+                        }
+                        className="inline-flex w-fit cursor-pointer items-center gap-1.5 font-mono text-xs text-[#F6EFEA] underline underline-offset-4 transition-colors hover:text-[#E5241D]"
+                      >
+                        <span>Enquire for Coverage</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
                     </div>
                   </div>
 
@@ -632,21 +779,30 @@ export function CreativeExperience() {
                     ))}
                   </div>
 
-                  {/* Videography & Short-Form Motion */}
+                  {/* Bookings, Reels & Clips */}
                   <div className="grid grid-cols-1 items-center gap-8 border-t border-[#F6EFEA]/12 pt-14 lg:grid-cols-12">
                     <div className="lg:col-span-7">
                       <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#E5241D]">
-                        Videography &amp; Social Reels
+                        Open for Bookings · Reels &amp; Clips
                       </p>
                       <h4 className="mt-3 font-creative text-2xl font-bold tracking-tight sm:text-3xl">
-                        Live Event Coverage &amp; Short-Form Clips
+                        Book Me for Sets, Shoots &amp; Live Coverage
                       </h4>
                       <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#B4A69A]">
-                        Event reels, DJ clips and production highlights shared
-                        on @{OWNER.handle}.
+                        Watch recent DJ clips, fashion shoots, and event reels
+                        on @{OWNER.handle}, or get in touch directly to book a
+                        set, shoot, or event coverage.
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
+                      <button
+                        type="button"
+                        onClick={() => handleBookingSelect("dj-booking")}
+                        className="inline-flex cursor-pointer items-center gap-1.5 bg-[#E5241D] px-4 py-2.5 font-mono text-xs text-white transition-colors hover:bg-white hover:text-[#0B0706]"
+                      >
+                        <span>Book via Email</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
                       <a
                         href={OWNER.socials.instagram.href}
                         target="_blank"
@@ -662,7 +818,7 @@ export function CreativeExperience() {
                         href={OWNER.socials.tiktok.href}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 bg-[#E5241D] px-4 py-2.5 font-mono text-xs text-white transition-colors hover:bg-white hover:text-[#0B0706]"
+                        className="inline-flex items-center gap-1.5 border border-[#F6EFEA]/25 px-4 py-2.5 font-mono text-xs text-[#F6EFEA] transition-colors hover:border-[#E5241D] hover:text-white"
                       >
                         <span>TikTok: {OWNER.socials.tiktok.handle}</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -688,8 +844,8 @@ export function CreativeExperience() {
               ref={statementRef}
               className="mt-6 max-w-5xl font-creative text-[clamp(2rem,4.6vw,4.2rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
             >
-              From custom websites and event posters to Amapiano sets and fashion
-              shoots — visual work made with intent.
+              From custom websites and event posters to Amapiano sets and
+              fashion shoots, everything here is made with intent.
             </p>
 
             <div className="mt-16 grid grid-cols-1 gap-10 border-t border-[#14100E]/12 pt-12 sm:grid-cols-3">
@@ -698,9 +854,16 @@ export function CreativeExperience() {
                   Web Design &amp; Builds
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-[#6B5E58]">
-                  Custom storefronts and web applications including Hooked by
-                  Mel, Saktus and Estavo.
+                  Custom storefronts, brand sites, and web apps including Hooked
+                  by Mel, Neudanii, Saktus, and Estavo.
                 </p>
+                <Link
+                  href="/creative/visual-identity-systems"
+                  className="mt-4 inline-flex items-center gap-1 font-mono text-xs text-[#14100E] underline underline-offset-4 transition-colors hover:text-[#E5241D]"
+                >
+                  <span>View Web Direction</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               </div>
               <div>
                 <h3 className="font-creative text-lg font-bold tracking-tight">
@@ -710,78 +873,47 @@ export function CreativeExperience() {
                   Event posters, music booking graphics and Tech &amp; Community
                   flyers.
                 </p>
+                <Link
+                  href="/creative/editorial-print-posters"
+                  className="mt-4 inline-flex items-center gap-1 font-mono text-xs text-[#14100E] underline underline-offset-4 transition-colors hover:text-[#E5241D]"
+                >
+                  <span>View Poster Direction</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               </div>
               <div>
                 <h3 className="font-creative text-lg font-bold tracking-tight">
-                  DJing &amp; Modelling
+                  DJing, Modelling &amp; Photography
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-[#6B5E58]">
-                  Amapiano sets, modelling for a friend&apos;s fashion brand and
-                  live event production.
+                  Amapiano DJ sets, fashion lookbooks, and event photography.
+                  Open for bookings and collaborations.
                 </p>
+                <Link
+                  href="/creative/motion-digital-direction"
+                  className="mt-4 inline-flex items-center gap-1 font-mono text-xs text-[#14100E] underline underline-offset-4 transition-colors hover:text-[#E5241D]"
+                >
+                  <span>View Culture &amp; Photography</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </div>
         </section>
 
         {/* CREATIVE ENQUIRIES FOOTER */}
-        <footer className="bg-[#0B0706] px-5 py-24 text-[#F6EFEA] sm:px-10 sm:py-32">
-          <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-12 lg:flex-row lg:items-end">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#E5241D]">
-                Connect
-              </p>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-[#B4A69A]">
-                Get in touch for web design, posters, shoots or DJ bookings.
-              </p>
-              <a
-                href={`mailto:${OWNER.email}`}
-                className="mt-5 block break-all font-creative text-[clamp(1.15rem,4.6vw,4.25rem)] font-bold tracking-[-0.04em] hover:text-[#E5241D] sm:break-normal"
-              >
-                {OWNER.email}
-              </a>
-              <div className="mt-6 flex flex-wrap gap-6 text-sm text-[#B4A69A]">
-                <a
-                  href={OWNER.socials.instagram.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="link-underline hover:text-white"
-                >
-                  Instagram: {OWNER.socials.instagram.handle}
-                </a>
-                <a
-                  href={OWNER.socials.tiktok.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="link-underline hover:text-white"
-                >
-                  TikTok: {OWNER.socials.tiktok.handle}
-                </a>
-                <Link
-                  href={OWNER.resume.route}
-                  className="link-underline hover:text-white"
-                >
-                  Download Resume
-                </Link>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4">
-              <Link
-                href="/"
-                className="border border-[#F6EFEA]/20 px-5 py-2.5 text-xs font-medium hover:border-white"
-              >
-                Home
-              </Link>
-              <Link
-                href="/developer"
-                className="bg-[#F6EFEA] px-5 py-2.5 text-xs font-semibold text-[#0B0706] transition-colors hover:bg-[#E5241D] hover:text-white"
-              >
-                Developer Portfolio
-              </Link>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter
+          variant="creative"
+          scope="creative"
+          id="creative-contact"
+          eyebrow="Open for Bookings"
+          heading="Book a Set, Shoot or Design Project"
+          description={[
+            "Available for DJ sets, fashion modelling, event photography, posters, and web design. Send a message straight to bryson@brysonmabilo.site.",
+          ]}
+          selectedCategory={bookingCategory}
+          onCategoryChange={setBookingCategory}
+        />
       </main>
 
       {/* FULL-SCREEN LIGHTBOX MODAL */}

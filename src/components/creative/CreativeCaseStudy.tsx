@@ -6,6 +6,7 @@ import { ArrowUpRight, X } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import type { CreativeCaseStudyData } from "@/data/portfolio";
 import { AssetFrame } from "@/components/AssetFrame";
+import { SiteFooter } from "@/components/SiteFooter";
 
 interface CreativeCaseStudyProps {
   project: CreativeCaseStudyData;
@@ -243,6 +244,17 @@ export function CreativeCaseStudy({
           </Link>
         </section>
       </main>
+
+      <SiteFooter
+        variant="creative"
+        scope="creative"
+        id="creative-contact"
+        eyebrow="Open for Bookings"
+        heading="Book a Set, Shoot or Design Project"
+        description={[
+          "Available for DJ sets, fashion modelling, event photography, posters and web design.",
+        ]}
+      />
     </div>
   );
 }

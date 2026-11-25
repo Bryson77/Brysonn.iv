@@ -61,6 +61,13 @@ export interface CreativeWebWorkItem {
   logoPath: string;
   desktopSlot: AssetSlot;
   secondaryDesktopSlot?: AssetSlot;
+  linkedPlatform?: {
+    name: string;
+    relation: string;
+    href: string;
+    liveUrl?: string;
+    liveLabel?: string;
+  };
 }
 
 export interface CreativePosterItem {
@@ -95,11 +102,13 @@ export interface DevProductData {
   slug: "cohryn" | "estavo" | "saktus" | "hooked-by-mel";
   name: string;
   category: string;
+  systemLayer?: string;
   tagline: string;
   year: string;
   role: string;
   summary: string;
   secondarySummary?: string;
+  tertiarySummary?: string;
   liveUrl?: string;
   liveLabel?: string;
   repoUrl?: string;
@@ -115,10 +124,13 @@ export interface DevProductData {
   }>;
   challengesAndLessons?: string[];
   outcome?: string;
-  featuredClientNote?: {
+  linkedProject?: {
+    slug: "cohryn" | "estavo" | "saktus" | "hooked-by-mel";
     name: string;
-    url: string;
+    relation: string;
     summary: string;
+    liveUrl?: string;
+    liveLabel?: string;
   };
   screens: Array<{
     id: string;
@@ -128,6 +140,11 @@ export interface DevProductData {
     slot: AssetSlot;
   }>;
   logoSlot?: AssetSlot;
+}
+
+export interface DevApproachPillar {
+  title: string;
+  detail: string;
 }
 
 export interface DevSkillItem {
@@ -146,6 +163,22 @@ export interface TechGroup {
   }>;
 }
 
+export interface CredentialItem {
+  id: string;
+  title: string;
+  issuer: string;
+  issued: string;
+  kind: "Certification" | "Community Leadership";
+  summary: string;
+  image: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageFormat: "certificate" | "badge";
+  verifyUrl?: string;
+  verifyLabel?: string;
+}
+
 export const OWNER = {
   fullName: "Bryson Mabilo",
   firstName: "Bryson",
@@ -155,7 +188,11 @@ export const OWNER = {
   location: "South Africa",
   timezone: "Africa/Johannesburg",
   email: "brysonmabilo@icloud.com",
-  certification: "Cloud Infrastructure · AWS Builder Lead",
+  contactEmail: "bryson@brysonmabilo.site",
+  awsRole: "Marketing and Event Lead",
+  awsOrganization: "AWS SBG TUT",
+  certification: "Marketing and Event Lead · AWS SBG TUT",
+  awsCredential: "AWS Academy Graduate: Cloud Foundations",
   awsStatus: "Working towards AWS Certified Cloud Practitioner",
   availability:
     "Founder and software developer based in South Africa.",
@@ -224,165 +261,315 @@ export const ABOUT_PERSONAL_PHOTOS: AssetSlot[] = [
   },
 ];
 
+export const DEV_APPROACH_PILLARS: DevApproachPillar[] = [
+  {
+    title: "System structure",
+    detail:
+      "How application components, services, and infrastructure fit together cleanly.",
+  },
+  {
+    title: "Data integrity",
+    detail:
+      "Using relational schemas, database constraints, and clear workflows to keep data consistent.",
+  },
+  {
+    title: "Security",
+    detail:
+      "Solid authentication, authorisation, tenant isolation, and clear access boundaries.",
+  },
+  {
+    title: "Maintainability",
+    detail:
+      "Clean code structure, clear specs, and predictable patterns that stay easy to work with.",
+  },
+  {
+    title: "Production readiness",
+    detail:
+      "Testing, environment setup, third-party integrations, and reliable deployments.",
+  },
+];
+
 export const DEV_SKILLS: DevSkillItem[] = [
   {
-    area: "Full-Stack & Application Development",
+    area: "Application Development",
     summary:
-      "Building complete web and mobile applications across TypeScript, Next.js, React, React Native and Expo.",
+      "Building web and mobile apps from scratch, connecting clean frontends to backend services and external APIs.",
     icons: [
       { id: "typescript", label: "TypeScript" },
-      { id: "nextjs", label: "Next.js" },
+      { id: "javascript", label: "JavaScript" },
       { id: "react", label: "React" },
-      { id: "tailwindcss", label: "Tailwind CSS" },
+      { id: "nextjs", label: "Next.js" },
       { id: "expo", label: "Expo" },
       { id: "yoco", label: "Yoco" },
     ],
     capabilities: [
-      "TypeScript, Next.js and React",
-      "React Native and Expo cross-platform development",
-      "REST APIs and application integrations",
-      "Payment integrations and webhooks",
-      "Responsive application interfaces",
+      "TypeScript and JavaScript application development",
+      "React and Next.js web applications",
+      "React Native and Expo mobile development",
+      "REST API development and integrations",
+      "Responsive interfaces and application workflows",
+      "Payment integrations and webhook handling",
     ],
   },
   {
-    area: "Cloud & Infrastructure",
+    area: "System Design & Software Architecture",
     summary:
-      "Deploying and managing serverless compute, object storage, DNS routing, application environments and cloud deployments.",
+      "Structuring apps into maintainable parts, defining how services communicate, and planning for growth.",
     icons: [
-      { id: "cloudflare", label: "Cloudflare" },
+      { id: "architecture", label: "Architecture" },
+      { id: "api", label: "Service APIs" },
+      { id: "webhook", label: "Data Flow" },
+      { id: "supabase", label: "Access Control" },
+    ],
+    capabilities: [
+      "Application architecture and component boundaries",
+      "Multi-tenant SaaS architecture",
+      "Service integration and data flow design",
+      "Separation of frontend, backend and infrastructure responsibilities",
+      "Authentication, authorisation and access control",
+      "Technical specifications and architecture documentation",
+      "Reliability, scalability and maintainability considerations",
+    ],
+  },
+  {
+    area: "Database Engineering",
+    summary:
+      "Designing relational databases, modelling real-world data, and enforcing strict access boundaries.",
+    icons: [
+      { id: "postgresql", label: "PostgreSQL" },
+      { id: "mysql", label: "MySQL" },
+      { id: "sql", label: "SQL" },
+      { id: "supabase", label: "Supabase" },
+    ],
+    capabilities: [
+      "PostgreSQL and MySQL",
+      "Relational database modelling",
+      "Schema design and data relationships",
+      "SQL queries and database functions",
+      "Supabase authentication and database services",
+      "Row-Level Security (RLS)",
+      "Tenant isolation and database access policies",
+    ],
+  },
+  {
+    area: "Cloud Infrastructure & Deployment",
+    summary:
+      "Deploying apps on cloud and edge infrastructure, managing environments, and connecting hosted services.",
+    icons: [
       { id: "aws", label: "AWS" },
-      { id: "docker", label: "Docker" },
+      { id: "cloudflare", label: "Cloudflare" },
       { id: "git", label: "Git" },
       { id: "github", label: "GitHub" },
     ],
     capabilities: [
+      "AWS cloud infrastructure and services",
       "Cloudflare Workers, Pages and R2",
-      "AWS cloud infrastructure and deployment",
-      "Serverless architecture",
-      "Environment secrets and configuration",
-      "CI/CD and deployment workflows",
+      "Serverless application deployment",
+      "Object storage and media delivery",
+      "Environment configuration and secrets management",
+      "Git-based workflows and CI/CD",
     ],
   },
   {
-    area: "Programming & Databases",
+    area: "AI-Assisted Engineering",
     summary:
-      "Designing relational data structures and multi-tenant database systems with clear tenant boundaries.",
+      "Using AI coding agents in daily development while keeping full control over architecture and code quality.",
     icons: [
-      { id: "java", label: "Java" },
-      { id: "postgresql", label: "PostgreSQL" },
-      { id: "mysql", label: "MySQL" },
-      { id: "supabase", label: "Supabase" },
-    ],
-    capabilities: [
-      "Java, SQL, MySQL and PostgreSQL",
-      "Relational database modelling",
-      "Supabase authentication and database services",
-      "Row-Level Security",
-      "Database functions and RPCs",
-      "Tenant isolation and access boundaries",
-    ],
-  },
-  {
-    area: "AI-Enabled Development",
-    summary:
-      "Using structured specifications, coding agents and automated validation to support software implementation.",
-    icons: [
-      { id: "ai", label: "AI Workflows" },
+      { id: "ai", label: "AI Agents" },
       { id: "typescript", label: "TypeScript" },
       { id: "git", label: "Git" },
       { id: "github", label: "GitHub" },
     ],
     capabilities: [
+      "Specification-led development",
       "AI coding-agent orchestration",
-      "Specification-led implementation",
-      "Workflow automation",
-      "Code validation and testing",
-      "AI-assisted development workflows",
+      "Task decomposition and implementation planning",
+      "Code review and validation",
+      "Automated testing and debugging",
+      "Development workflow automation",
     ],
   },
 ];
 
 export const DEV_TECH_GROUPS: TechGroup[] = [
   {
-    discipline: "Interface & Frontend",
+    discipline: "Languages",
+    items: [
+      {
+        id: "typescript",
+        name: "TypeScript",
+        role: "Strongly typed web, mobile and backend application development.",
+      },
+      {
+        id: "javascript",
+        name: "JavaScript",
+        role: "Client and runtime scripting across browser and edge environments.",
+      },
+      {
+        id: "java",
+        name: "Java",
+        role: "Object-oriented programming and algorithmic problem solving.",
+      },
+      {
+        id: "sql",
+        name: "SQL",
+        role: "Relational queries, constraints, views and database functions.",
+      },
+    ],
+  },
+  {
+    discipline: "Frontend & Mobile",
     items: [
       {
         id: "react",
-        name: "React & React Native",
-        role: "Web and mobile application interfaces.",
+        name: "React",
+        role: "Component-driven web interfaces and interactive state flows.",
       },
       {
         id: "nextjs",
         name: "Next.js",
-        role: "App Router, React Server Components and server/edge rendering.",
+        role: "App Router, Server Components and edge-ready deployments.",
       },
       {
-        id: "typescript",
-        name: "TypeScript",
-        role: "Strongly typed application development.",
+        id: "react",
+        name: "React Native",
+        role: "Cross-platform mobile application interfaces.",
+      },
+      {
+        id: "expo",
+        name: "Expo",
+        role: "Mobile builds, device workflows and developer tooling.",
       },
       {
         id: "tailwindcss",
         name: "Tailwind CSS",
-        role: "Utility-driven styling and design systems.",
+        role: "Utility-driven styling and responsive design systems.",
       },
     ],
   },
   {
-    discipline: "Data & Messaging",
+    discipline: "Backend & Data",
     items: [
       {
         id: "supabase",
         name: "Supabase",
-        role: "Authentication, PostgreSQL integration and RLS.",
+        role: "Authentication, PostgreSQL integration and Row-Level Security.",
       },
       {
         id: "postgresql",
-        name: "PostgreSQL & SQL / Java",
-        role: "Relational schemas, queries and database programming.",
+        name: "PostgreSQL",
+        role: "Multi-tenant schemas, relational modelling and access policies.",
       },
       {
         id: "mysql",
         name: "MySQL",
-        role: "Relational database development.",
+        role: "Relational database development and schema design.",
+      },
+      {
+        id: "api",
+        name: "REST APIs",
+        role: "Structured backend endpoints and storefront integrations.",
       },
       {
         id: "resend",
         name: "Resend",
-        role: "Transactional emails and application notifications.",
+        role: "Transactional emails and order or operational notifications.",
       },
     ],
   },
   {
-    discipline: "Cloud, Edge & Delivery",
+    discipline: "Cloud & Infrastructure",
     items: [
-      {
-        id: "cloudflare",
-        name: "Cloudflare",
-        role: "Workers, Pages, R2 storage and DNS.",
-      },
       {
         id: "aws",
         name: "AWS",
-        role: "Cloud infrastructure and deployment. Working towards AWS Certified Cloud Practitioner.",
+        role: "Cloud infrastructure and deployment. AWS Academy Cloud Foundations graduate, working towards AWS Certified Cloud Practitioner.",
       },
       {
-        id: "docker",
-        name: "Docker",
-        role: "Containerised services and reproducible environments.",
+        id: "cloudflare",
+        name: "Cloudflare",
+        role: "Workers, Pages, R2 object storage and DNS routing.",
       },
       {
         id: "git",
         name: "Git",
-        role: "Source control and collaborative development.",
+        role: "Version control and branching workflows.",
       },
       {
         id: "github",
         name: "GitHub",
-        role: "Repository management and development workflows.",
+        role: "Repository management and CI/CD workflows.",
       },
     ],
+  },
+  {
+    discipline: "Integrations",
+    items: [
+      {
+        id: "yoco",
+        name: "Yoco",
+        role: "South African card payments and Hosted Checkout.",
+      },
+      {
+        id: "webhook",
+        name: "Webhooks",
+        role: "Signature-verified payment and event callback processing.",
+      },
+      {
+        id: "api",
+        name: "Third-party APIs",
+        role: "External platform and service integrations.",
+      },
+    ],
+  },
+];
+
+export const CREDENTIALS: CredentialItem[] = [
+  {
+    id: "aws-academy-cloud-foundations",
+    title: "AWS Academy Graduate: Cloud Foundations",
+    issuer: "AWS Academy",
+    issued: "July 2025 · 20 Hours",
+    kind: "Certification",
+    summary:
+      "Foundational cloud computing credential covering core AWS services, cloud architecture, security, pricing, and deployment.",
+    image: "/assets/credentials/aws-academy-cloud-foundations.png",
+    imageAlt:
+      "AWS Academy Graduate: Cloud Foundations Certificate of Completion",
+    imageWidth: 1980,
+    imageHeight: 1530,
+    imageFormat: "certificate",
+    verifyUrl: "https://www.credly.com/go/GQCiBoMF",
+    verifyLabel: "Verify on Credly",
+  },
+  {
+    id: "cisco-ccna-itn",
+    title: "CCNA: Introduction to Networks",
+    issuer: "Cisco Networking Academy",
+    issued: "June 2026",
+    kind: "Certification",
+    summary:
+      "Networking credential covering switch and router setup, Ethernet and OSI layers, IPv4/IPv6 addressing, small-network security, and troubleshooting.",
+    image: "/assets/credentials/cisco-ccna-introduction-to-networks.png",
+    imageAlt:
+      "Cisco Networking Academy CCNA: Introduction to Networks Certificate of Course Completion",
+    imageWidth: 1980,
+    imageHeight: 1530,
+    imageFormat: "certificate",
+  },
+  {
+    id: "aws-sbg-core-team",
+    title: "AWS Student Builder Group, Core Team Member",
+    issuer: "AWS Student Builder Group (TUT)",
+    issued: "2026 – Present · Marketing and Event Lead",
+    kind: "Community Leadership",
+    summary:
+      "Marketing and Event Lead on the Core Team at Tshwane University of Technology, helping plan cloud computing workshops and technical student events.",
+    image: "/assets/credentials/aws-sbg-core-team-badge.png",
+    imageAlt: "AWS Student Builder Group Core Team Member official badge",
+    imageWidth: 1501,
+    imageHeight: 1501,
+    imageFormat: "badge",
   },
 ];
 
@@ -391,14 +578,17 @@ export const DEV_PRODUCTS: DevProductData[] = [
     slug: "cohryn",
     name: "Cohryn",
     category: "Multi-Tenant E-Commerce Platform",
+    systemLayer: "E-Commerce Layer",
     tagline:
-      "Bespoke Next.js storefronts backed by a zero-commission merchant operations engine.",
+      "Custom e-commerce storefronts backed by a dedicated merchant operations platform.",
     year: "2026 – Present",
     role: "Founder & Lead Developer · Cohryn",
     summary:
-      "A commerce infrastructure platform for South African businesses, combining bespoke storefronts with merchant operations, order processing, inventory management and payment integrations.",
+      "I founded Cohryn to help South African businesses run custom online stores without settling for generic templates or paying commission on every sale.",
     secondarySummary:
-      "Hooked by Mel is Cohryn's first paying merchant, with a live storefront operating for two months.",
+      "It connects each storefront to centralised order processing, inventory tracking, customer records, and local payments.",
+    tertiarySummary:
+      "Hooked by Mel is Cohryn's first paying merchant and runs live on the platform.",
     liveUrl: "https://cohryn.co.za",
     liveLabel: "cohryn.co.za",
     logoPath: "/assets/projects/cohryn/logo.svg",
@@ -413,22 +603,22 @@ export const DEV_PRODUCTS: DevProductData[] = [
     ],
     hasVerifiedDetails: true,
     overview:
-      "Cohryn is a multi-tenant e-commerce platform built for South African retail brands. Instead of locking merchants into standard templates or taking commission on every sale, Cohryn pairs custom Next.js storefronts with a dedicated merchant operations dashboard on flat monthly plans.",
+      "Cohryn is a multi-tenant e-commerce platform built for South African retail brands. Instead of locking merchants into standard templates or taking a cut of every order, Cohryn pairs custom Next.js storefronts with a merchant operations dashboard on flat monthly plans.",
     problem:
-      "Small brands outgrowing Instagram DM orders often get stuck between generic storefront templates or disconnected systems that don't handle local South African payments and real-time stock.",
+      "Small brands outgrowing Instagram DM orders often get stuck between generic templates and disconnected tools that don't handle local South African payments or real-time stock well.",
     productDecisions: [
-      "Zero commission per sale, with flat monthly merchant plans.",
-      "Separation between public storefront rendering and the merchant operations workspace.",
-      "Direct merchant payment settlement through Yoco rather than Cohryn holding customer funds.",
-      "Merchant-specific data access and tenant boundaries.",
-      "Inventory management and order processing backed by PostgreSQL.",
-      "Cloudflare Workers, Pages and R2 for application delivery and media.",
+      "Designed a multi-tenant application structure for independent merchant storefronts and operations.",
+      "Developed the database architecture and tenant-level data access boundaries.",
+      "Connected storefronts to centralised product, inventory and order management services.",
+      "Integrated Yoco Hosted Checkout and payment webhook processing.",
+      "Implemented direct merchant payment settlement rather than routing customer funds through Cohryn.",
+      "Used Cloudflare infrastructure for application delivery and media storage.",
     ],
     engineeringApproach: [
       {
         area: "Workspace Structure",
         detail:
-          "Structured with pnpm workspaces across distinct surfaces — public storefront API, marketing site, merchant dashboard, administration portal and payment webhook worker — sharing interface and database client packages.",
+          "Organised with pnpm workspaces across separate surfaces (public storefront API, marketing site, merchant dashboard, admin portal, and payment webhook worker) that share typed interface and database client packages.",
       },
       {
         area: "Cloudflare Compute & Media",
@@ -443,20 +633,23 @@ export const DEV_PRODUCTS: DevProductData[] = [
       {
         area: "Signed Webhook & API Auth",
         detail:
-          "Webhook handlers verify gateway signatures and amount parity before confirming orders; external storefronts authenticate with scoped API keys resolved strictly to their merchant record.",
+          "Webhook handlers verify gateway signatures and exact totals before confirming orders. External storefronts authenticate with scoped API keys tied strictly to their merchant account.",
       },
     ],
     challengesAndLessons: [
-      "Keeping tenant isolation strict across external storefronts required resolving merchant context from API credentials rather than client-supplied IDs.",
-      "Handling payment gateway callbacks reinforced verifying signatures and exact totals before updating order states or stock levels.",
+      "Keeping tenant isolation strict across external storefronts meant resolving the merchant from API credentials rather than trusting client-supplied IDs.",
+      "Working with payment webhooks reinforced checking signatures and exact amounts before updating order status or stock levels.",
     ],
     outcome:
       "Running in production and powering Hooked by Mel (hookedbymel.co.za) with live catalogue browsing, Yoco checkout, Cloudflare R2 media and order management.",
-    featuredClientNote: {
+    linkedProject: {
+      slug: "hooked-by-mel",
       name: "Hooked by Mel",
-      url: "https://hookedbymel.co.za",
+      relation: "Storefront",
       summary:
-        "Custom Next.js 15 handmade crochet storefront built on Cohryn's commerce API and cloud infrastructure.",
+        "Live custom Next.js 15 storefront powered by Cohryn's e-commerce layer for product catalogue, inventory, orders and Yoco checkout.",
+      liveUrl: "https://hookedbymel.co.za",
+      liveLabel: "hookedbymel.co.za",
     },
     screens: [
       {
@@ -504,17 +697,80 @@ export const DEV_PRODUCTS: DevProductData[] = [
     ],
   },
   {
+    slug: "hooked-by-mel",
+    name: "Hooked by Mel",
+    category: "Custom E-Commerce Storefront",
+    systemLayer: "Storefront",
+    tagline:
+      "A custom online storefront for a South African handmade crochet brand.",
+    year: "2026",
+    role: "Developer & Designer",
+    summary:
+      "I designed and built Hooked by Mel as a custom online store tailored to the brand's handmade pieces and visual identity.",
+    secondarySummary:
+      "The storefront connects directly to Cohryn, my e-commerce layer, for catalogue management, inventory, orders, and Yoco checkout. It is also the first live merchant running on my commerce infrastructure.",
+    liveUrl: "https://hookedbymel.co.za",
+    liveLabel: "hookedbymel.co.za",
+    logoPath: "/assets/projects/hookedbymel/logo.png",
+    stack: [
+      "Next.js 15",
+      "React",
+      "TypeScript",
+      "Cloudflare Workers",
+      "Cohryn API",
+    ],
+    hasVerifiedDetails: true,
+    overview:
+      "Hooked by Mel is a live storefront powered by Cohryn's e-commerce layer. It pairs a custom Next.js 15 shopping experience with Cohryn's merchant dashboard, inventory system, and checkout API so the business can sell handmade crochet pieces online with zero commission per sale.",
+    problem:
+      "Taking custom handmade orders only through DMs gets hard to manage as demand grows, while standard store templates strip away the brand's feel.",
+    productDecisions: [
+      "Designed and built a custom storefront instead of adapting a generic e-commerce template.",
+      "Integrated the storefront with Cohryn's product catalogue and inventory services.",
+      "Connected customer checkout and order creation to the Cohryn backend.",
+      "Integrated local card payments through Yoco.",
+      "Deployed the application using Cloudflare Workers and OpenNext.",
+    ],
+    outcome:
+      "Live storefront at hookedbymel.co.za serving South African customers.",
+    linkedProject: {
+      slug: "cohryn",
+      name: "Cohryn",
+      relation: "E-Commerce Layer",
+      summary:
+        "Multi-tenant commerce engine powering Hooked by Mel's product catalogue, real-time inventory, merchant dashboard, order processing and Yoco payment webhooks.",
+      liveUrl: "https://cohryn.co.za",
+      liveLabel: "cohryn.co.za",
+    },
+    screens: [
+      {
+        id: "hbm-desktop",
+        label: "Storefront",
+        viewport: "Desktop",
+        caption: "Live storefront at hookedbymel.co.za",
+        slot: {
+          src: "/assets/projects/hookedbymel/desktop-clean.png",
+          alt: "Hooked by Mel custom crochet e-commerce storefront",
+          width: 1440,
+          height: 900,
+          dropPath: "public/assets/projects/hookedbymel/desktop-clean.png",
+          label: "Hooked by Mel Storefront",
+        },
+      },
+    ],
+  },
+  {
     slug: "estavo",
     name: "Estavo",
-    category: "Estate Management SaaS Platform",
+    category: "Residential Estate Management SaaS",
     tagline:
-      "Everything your residential estate needs to run, in one place — gate access, residents, levies, maintenance, security and records.",
+      "One operational platform for South African residential estates.",
     year: "2026 – Present",
     role: "Founder & Developer · Estavo (Pty) Ltd",
     summary:
-      "My own B2B SaaS platform built for South African residential estates, connecting residents, estate managers, trustees, security staff and maintenance teams in one operational system.",
+      "I founded Estavo as a B2B SaaS platform that connects estate managers, trustees, residents, security teams, and maintenance staff in one place.",
     secondarySummary:
-      "Estavo integrates with existing gates and booms without forced hardware replacement, supporting visitor QR and six-digit access codes via WhatsApp, unit records, photo-backed maintenance jobs, levies and arrears tracking, security patrol and incident logs, staff rosters and estate notices.",
+      "It fits into how estates already work, bringing visitor management, gate access workflows, levies, maintenance, security logs, and resident notices into one system.",
     liveUrl: "https://estavo.co.za",
     liveLabel: "estavo.co.za",
     logoPath: "/assets/projects/estavo/logo.svg",
@@ -524,21 +780,22 @@ export const DEV_PRODUCTS: DevProductData[] = [
       "React Native",
       "Expo",
       "TypeScript",
-      "PostgreSQL",
       "Supabase",
+      "PostgreSQL",
       "Cloudflare",
     ],
     hasVerifiedDetails: true,
     overview:
-      "Estavo brings daily estate operations together into a single multi-tenant system — replacing scattered levy spreadsheets, resident group chats and manual contractor follow-ups with dedicated interfaces for estate managers, trustees, security guards and residents.",
+      "Estavo brings daily estate operations into one multi-tenant platform, replacing scattered levy spreadsheets, resident group chats, and manual contractor follow-ups with dedicated interfaces for estate managers, trustees, security guards, and residents.",
     problem:
-      "Residential estates often juggle disconnected spreadsheets for levies, WhatsApp chats for maintenance and paper logs at the gate, leaving trustees waiting on manual month-end reports.",
+      "Most residential estates juggle spreadsheets for levies, WhatsApp chats for maintenance, and paper logs at the gate, leaving trustees waiting on manual month-end reports.",
     productDecisions: [
-      "Works with existing booms and gates without requiring forced hardware replacement.",
-      "Dedicated Manager Portal, Trustee Portal, Resident App, Gate Security Control and Maintenance Log.",
-      "Single-entry, day and date-range visitor passes issued with 6-digit and QR codes shareable on WhatsApp.",
-      "Estate-level database isolation using Supabase Row-Level Security and POPIA-conscious data handling.",
-      "Levies, arrears, contractor quotes, staff shift rosters and incident logging connected to one estate record.",
+      "Designed a multi-portal application architecture for different estate user roles.",
+      "Structured estate-level data isolation using PostgreSQL and Supabase Row-Level Security.",
+      "Designed visitor management workflows using QR codes and six-digit access codes.",
+      "Planned integrations with existing estate gates and boom systems without requiring forced hardware replacement.",
+      "Modelled operational workflows for maintenance requests, contractor quotes, levies, arrears and security incidents.",
+      "Considered POPIA-conscious data handling and role-based access across the application.",
     ],
     engineeringApproach: [
       {
@@ -556,31 +813,78 @@ export const DEV_PRODUCTS: DevProductData[] = [
       "Live at estavo.co.za presenting unified South African estate management across Manager, Trustee, Resident and Security workflows.",
     screens: [
       {
-        id: "estavo-desktop",
-        label: "Estavo Overview",
+        id: "estavo-finance",
+        label: "Finance Dashboard",
         viewport: "Desktop",
-        caption: "Live platform website at estavo.co.za",
+        caption:
+          "Treasury balances, net cash flow, consolidated operating and reserve ledgers, and levy recovery in the Manager Portal.",
         slot: {
-          src: "/assets/projects/estavo/desktop.png",
-          alt: "Estavo estate management platform desktop screenshot",
-          width: 1440,
-          height: 900,
-          dropPath: "public/assets/projects/estavo/desktop.png",
-          label: "Estavo Overview",
+          src: "/assets/projects/estavo/finance-dashboard.jpg",
+          alt: "Estavo Manager Portal finance dashboard showing estate funds, cash flow and levy recovery",
+          width: 1919,
+          height: 909,
+          dropPath: "public/assets/projects/estavo/finance-dashboard.jpg",
+          label: "Finance Dashboard",
         },
       },
       {
-        id: "estavo-portals",
-        label: "Role Portals",
+        id: "estavo-mobile-app",
+        label: "Resident App Management",
         viewport: "Desktop",
-        caption: "Manager, Trustee, Resident and Security portal views at estavo.co.za",
+        caption:
+          "Broadcast announcements, community noticeboard, emergency panic alerts, security incident reports, and amenity bookings in the Manager Portal.",
         slot: {
-          src: "/assets/projects/estavo/portals-desktop.png",
-          alt: "Estavo role portals desktop screenshot",
-          width: 1440,
-          height: 900,
-          dropPath: "public/assets/projects/estavo/portals-desktop.png",
-          label: "Role Portals",
+          src: "/assets/projects/estavo/mobile-app-management.jpg",
+          alt: "Estavo Resident App Management dashboard showing broadcasts, noticeboard, panic alerts and amenity bookings",
+          width: 1917,
+          height: 909,
+          dropPath: "public/assets/projects/estavo/mobile-app-management.jpg",
+          label: "Resident App Management",
+        },
+      },
+      {
+        id: "estavo-governance",
+        label: "Governance & Voting",
+        viewport: "Desktop",
+        caption:
+          "Trustee governance proposals, capital quote approvals, and auditable voting records in the Manager Portal.",
+        slot: {
+          src: "/assets/projects/estavo/governance-requests.jpg",
+          alt: "Estavo Governance Requests dashboard with trustee proposals and voting records",
+          width: 1918,
+          height: 909,
+          dropPath: "public/assets/projects/estavo/governance-requests.jpg",
+          label: "Governance & Voting",
+        },
+      },
+      {
+        id: "estavo-fines",
+        label: "Fines & Warnings",
+        viewport: "Desktop",
+        caption:
+          "Resident disciplinary notices, fine tracking, and payment statuses in the Manager Portal.",
+        slot: {
+          src: "/assets/projects/estavo/fines-warnings.jpg",
+          alt: "Estavo Fines and Warnings log showing resident notices, fines and statuses",
+          width: 1918,
+          height: 908,
+          dropPath: "public/assets/projects/estavo/fines-warnings.jpg",
+          label: "Fines & Warnings",
+        },
+      },
+      {
+        id: "estavo-contractors",
+        label: "Contractors Directory",
+        viewport: "Desktop",
+        caption:
+          "Estate-approved vendor and contractor directory covering plumbing, electrical, landscaping, and gate automation.",
+        slot: {
+          src: "/assets/projects/estavo/contractors-directory.jpg",
+          alt: "Estavo Contractors directory listing approved estate vendors, trades and ratings",
+          width: 1919,
+          height: 911,
+          dropPath: "public/assets/projects/estavo/contractors-directory.jpg",
+          label: "Contractors Directory",
         },
       },
     ],
@@ -588,28 +892,30 @@ export const DEV_PRODUCTS: DevProductData[] = [
   {
     slug: "saktus",
     name: "Saktus",
-    category: "Student Study Web App",
+    category: "Student Study & Productivity Platform",
     tagline:
-      "Plan your study day, practise with flashcards, focus with a timer and study alongside friends.",
+      "A study platform that helps students organise their workload and study together.",
     year: "2026 – Present",
     role: "Creator & Developer · Saktus",
     summary:
-      "A student productivity web application (Study OS) where learners manage their timetable, track daily study time and streaks, monitor exams and deadlines, review spaced-repetition flashcards, run Focus Timer sessions, and study with peers in Study Rooms and Communities.",
+      "I created Saktus to give students one workspace for timetable planning, exams and deadlines, spaced-repetition flashcards, focus sessions, and studying with friends.",
     secondarySummary: "Currently used by 40 active students.",
     liveUrl: "https://saktus.xyz",
     liveLabel: "saktus.xyz",
     logoPath: "/assets/projects/saktus/logo.png",
-    stack: ["React", "Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
+    stack: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS"],
     hasVerifiedDetails: true,
     overview:
-      "Saktus puts daily academic planning, timetable tracking, exam deadlines, spaced-repetition flashcards, focus timers, analytics and live friend study rooms into one browser workspace so students can track their consistency without juggling separate tools.",
+      "Saktus brings daily study planning, timetables, exam deadlines, spaced-repetition flashcards, focus timers, progress analytics, and live study rooms into one browser workspace so students can stay consistent without juggling separate apps.",
     problem:
       "Studying for exams usually means bouncing between a separate focus timer, flashcard apps, calendar lists and noisy chats.",
     productDecisions: [
-      "Unified Study OS dashboard combining Timetable, Exams & Deadlines, spaced-repetition Flashcards, Focus Timer, Study Rooms and Analytics.",
-      "Weekly study-hour tracking and friend presence showing what peers are revising.",
-      "Collaborative study rooms where friends can send encouragement and stay accountable.",
-      "Keyboard-friendly web interface built with Supabase authentication and persistence.",
+      "Developed a unified study dashboard combining academic planning and productivity tools.",
+      "Implemented timetable, examination and deadline management workflows.",
+      "Developed flashcard functionality incorporating spaced-repetition principles.",
+      "Built study-time tracking, streaks and productivity analytics.",
+      "Developed collaborative study rooms and friend activity features.",
+      "Integrated Supabase authentication and persistent application data.",
     ],
     engineeringApproach: [
       {
@@ -657,52 +963,6 @@ export const DEV_PRODUCTS: DevProductData[] = [
       },
     ],
   },
-  {
-    slug: "hooked-by-mel",
-    name: "Hooked by Mel",
-    category: "Custom E-Commerce Storefront",
-    tagline:
-      "A bespoke Next.js 15 storefront designed around Mel's handmade crochet brand and powered by Cohryn.",
-    year: "2026",
-    role: "Developer & Designer",
-    summary:
-      "I designed and built a custom e-commerce storefront for Mel's handmade South African crochet brand, connecting directly to Cohryn — my own multi-tenant commerce platform — for product catalogue, orders and Yoco checkout.",
-    secondarySummary:
-      "Operating live in production as Cohryn's first paying merchant storefront.",
-    liveUrl: "https://hookedbymel.co.za",
-    liveLabel: "hookedbymel.co.za",
-    logoPath: "/assets/projects/hookedbymel/logo.png",
-    stack: ["Next.js 15", "React", "TypeScript", "Cloudflare Workers", "Cohryn API"],
-    hasVerifiedDetails: true,
-    overview:
-      "Hooked by Mel pairs a custom brand-led storefront in Next.js 15 with Cohryn's merchant dashboard and checkout API — letting the business sell handmade crochet pieces online with zero commission per sale.",
-    problem:
-      "Taking handmade custom orders exclusively through direct messages becomes difficult to manage as volume grows, while standard store templates lose the brand's visual feel.",
-    productDecisions: [
-      "Custom storefront designed around Mel's crochet brand instead of a generic shop template.",
-      "Direct integration with Cohryn's API for real-time product catalogue, inventory and order management.",
-      "Zero per-sale commission fees with direct local card settlement through Yoco.",
-      "Deployed on Cloudflare Workers with OpenNext.",
-    ],
-    outcome:
-      "Live storefront at hookedbymel.co.za serving South African customers.",
-    screens: [
-      {
-        id: "hbm-desktop",
-        label: "Storefront",
-        viewport: "Desktop",
-        caption: "Live storefront at hookedbymel.co.za",
-        slot: {
-          src: "/assets/projects/hookedbymel/desktop-clean.png",
-          alt: "Hooked by Mel custom crochet e-commerce storefront",
-          width: 1440,
-          height: 900,
-          dropPath: "public/assets/projects/hookedbymel/desktop-clean.png",
-          label: "Hooked by Mel Storefront",
-        },
-      },
-    ],
-  },
 ];
 
 export const CREATIVE_WEB_WORKS: CreativeWebWorkItem[] = [
@@ -712,10 +972,10 @@ export const CREATIVE_WEB_WORKS: CreativeWebWorkItem[] = [
     name: "Hooked by Mel",
     domain: "hookedbymel.co.za",
     liveUrl: "https://hookedbymel.co.za",
-    discipline: "E-Commerce Storefront Design",
+    discipline: "Storefront · Powered by Cohryn",
     year: "2026",
     summary:
-      "I created an e-commerce storefront designed around Mel's handmade crochet brand — pairing a soft handmade visual aesthetic and editorial lookbook feel with Cohryn, my own e-commerce platform.",
+      "A custom storefront designed around Mel's handmade crochet brand. It pairs a warm, editorial lookbook feel with Cohryn, my e-commerce layer handling catalogue, orders, and checkout.",
     logoPath: "/assets/projects/hookedbymel/logo.png",
     desktopSlot: {
       src: "/assets/projects/hookedbymel/desktop-clean.png",
@@ -724,6 +984,41 @@ export const CREATIVE_WEB_WORKS: CreativeWebWorkItem[] = [
       height: 900,
       dropPath: "public/assets/projects/hookedbymel/desktop-clean.png",
       label: "Hooked by Mel Storefront",
+    },
+    linkedPlatform: {
+      name: "Cohryn",
+      relation: "E-Commerce Layer",
+      href: "/developer/cohryn",
+      liveUrl: "https://cohryn.co.za",
+      liveLabel: "cohryn.co.za",
+    },
+  },
+  {
+    id: "web-neudanii",
+    slug: "neudanii",
+    name: "Neudanii",
+    domain: "neudanii.online",
+    liveUrl: "https://neudanii.online",
+    discipline: "Bespoke Couture Brand Site",
+    year: "2026",
+    summary:
+      "An editorial brand website and lookbook archive designed for Neudanii, a one-of-one bespoke couture label focused on handcrafted, sustainable garments with no repeats.",
+    logoPath: "/assets/projects/neudanii/logo.jpg",
+    desktopSlot: {
+      src: "/assets/projects/neudanii/desktop.png",
+      alt: "Neudanii bespoke couture website desktop screenshot",
+      width: 1440,
+      height: 900,
+      dropPath: "public/assets/projects/neudanii/desktop.png",
+      label: "Neudanii Home",
+    },
+    secondaryDesktopSlot: {
+      src: "/assets/projects/neudanii/shop-desktop.png",
+      alt: "Neudanii shop page desktop screenshot",
+      width: 1440,
+      height: 900,
+      dropPath: "public/assets/projects/neudanii/shop-desktop.png",
+      label: "Shop Neudanii",
     },
   },
   {
@@ -735,7 +1030,7 @@ export const CREATIVE_WEB_WORKS: CreativeWebWorkItem[] = [
     discipline: "Study Web App",
     year: "2026",
     summary:
-      "A Study OS web app built for students to track daily study time and streaks, manage timetables and exam deadlines, review spaced-repetition flashcards, run Focus Timer sprints and study alongside friends in Study Rooms.",
+      "A study web app built for students to track daily study time and streaks, manage timetables and exam deadlines, review flashcards, run focus sprints, and study alongside friends in live rooms.",
     logoPath: "/assets/projects/saktus/logo.png",
     desktopSlot: {
       src: "/assets/projects/saktus/app-dashboard.jpg",
@@ -763,15 +1058,23 @@ export const CREATIVE_WEB_WORKS: CreativeWebWorkItem[] = [
     discipline: "Estate Management SaaS",
     year: "2026",
     summary:
-      "My own B2B SaaS platform for South African residential estates — bringing gate access with existing booms and gates, visitor passes, residents, photo-backed maintenance tracking, levies, security patrols and estate notices into one system.",
+      "My B2B SaaS platform for South African residential estates, bringing gate access with existing booms, visitor passes, resident records, photo-backed maintenance tracking, levies, security patrols, and estate notices into one system.",
     logoPath: "/assets/projects/estavo/logo.svg",
     desktopSlot: {
-      src: "/assets/projects/estavo/desktop.png",
-      alt: "Estavo estate management SaaS website screenshot",
-      width: 1440,
-      height: 900,
-      dropPath: "public/assets/projects/estavo/desktop.png",
-      label: "Estavo Overview",
+      src: "/assets/projects/estavo/finance-dashboard.jpg",
+      alt: "Estavo Manager Portal finance dashboard screenshot",
+      width: 1919,
+      height: 909,
+      dropPath: "public/assets/projects/estavo/finance-dashboard.jpg",
+      label: "Finance Dashboard",
+    },
+    secondaryDesktopSlot: {
+      src: "/assets/projects/estavo/mobile-app-management.jpg",
+      alt: "Estavo Resident App Management dashboard screenshot",
+      width: 1917,
+      height: 909,
+      dropPath: "public/assets/projects/estavo/mobile-app-management.jpg",
+      label: "Resident App Hub",
     },
   },
 ];
@@ -779,7 +1082,7 @@ export const CREATIVE_WEB_WORKS: CreativeWebWorkItem[] = [
 export const CREATIVE_POSTERS: CreativePosterItem[] = [
   {
     id: "poster-david-barker",
-    title: "David & Barker — Bookings Key Art",
+    title: "David & Barker Bookings Key Art",
     client: "David & Barker",
     category: "Music & Bookings",
     year: "2026",
@@ -790,7 +1093,7 @@ export const CREATIVE_POSTERS: CreativePosterItem[] = [
   },
   {
     id: "poster-madani-tequila",
-    title: "Tequila Fridays — Madani Lounge",
+    title: "Tequila Fridays at Madani Lounge",
     client: "Maspala / Madani Restaurant & Lounge",
     category: "Events & Nightlife",
     year: "2026",
@@ -847,7 +1150,7 @@ export const CREATIVE_POSTERS: CreativePosterItem[] = [
   },
   {
     id: "poster-aws-workshop-2",
-    title: "AWS Workshop 2 — Cloud Practitioner",
+    title: "AWS Workshop 2: Cloud Practitioner",
     client: "Tech & Community",
     category: "Tech & Community",
     year: "2026",
@@ -859,7 +1162,7 @@ export const CREATIVE_POSTERS: CreativePosterItem[] = [
   },
   {
     id: "poster-intro-aws",
-    title: "Introduction to AWS — Cloud Clubs",
+    title: "Introduction to AWS (Cloud Clubs)",
     client: "Tech & Community",
     category: "Tech & Community",
     year: "2026",
@@ -906,7 +1209,7 @@ export const CREATIVE_POSTERS: CreativePosterItem[] = [
   },
   {
     id: "poster-aws-aug",
-    title: "AWS Workshops — August 2026",
+    title: "AWS Workshops, August 2026",
     client: "Tech & Community",
     category: "Tech & Community",
     year: "2026",
@@ -918,7 +1221,7 @@ export const CREATIVE_POSTERS: CreativePosterItem[] = [
   },
   {
     id: "poster-vibe-ship-win",
-    title: "Vibe. Ship. Win. — UP Collaboration",
+    title: "Vibe. Ship. Win. (UP Collaboration)",
     client: "Tech & Community",
     category: "Tech & Community",
     year: "2026",
@@ -933,7 +1236,7 @@ export const CREATIVE_POSTERS: CreativePosterItem[] = [
 export const CREATIVE_PHOTOGRAPHY: CreativePhotoItem[] = [
   {
     id: "photo-dj-pioneer",
-    title: "Amapiano DJ",
+    title: "Amapiano DJ Set",
     label: "DJ · Amapiano",
     year: "2026",
     src: "/assets/creative/photography/live-dj-set-pioneer.jpg",
@@ -943,17 +1246,18 @@ export const CREATIVE_PHOTOGRAPHY: CreativePhotoItem[] = [
   },
   {
     id: "photo-bronze-profile",
-    title: "Modelling — Friend's Fashion Brand",
-    label: "Modelling — Friend's Fashion Brand",
+    title: "Editorial Fashion Modelling",
+    label: "Modelling · Editorial Lookbook",
     year: "2026",
     src: "/assets/creative/photography/bronze-doors-profile.jpg",
     width: 1500,
     height: 2000,
-    alt: "Bryson Mabilo modelling for a friend's fashion brand",
+    alt: "Bryson Mabilo editorial fashion lookbook portrait",
   },
   {
     id: "photo-bronze-front",
     title: "Fashion Brand Shoot",
+    label: "Modelling · Fashion Shoot",
     year: "2026",
     src: "/assets/creative/photography/bronze-doors-front.jpg",
     width: 1500,
@@ -963,6 +1267,7 @@ export const CREATIVE_PHOTOGRAPHY: CreativePhotoItem[] = [
   {
     id: "photo-urban-streetwear",
     title: "Streetwear Lookbook",
+    label: "Modelling · Streetwear",
     year: "2026",
     src: "/assets/creative/photography/urban-streetwear-editorial.jpg",
     width: 1500,
@@ -972,6 +1277,7 @@ export const CREATIVE_PHOTOGRAPHY: CreativePhotoItem[] = [
   {
     id: "photo-night-street",
     title: "Evening Streetwear Look",
+    label: "Modelling · Night Editorial",
     year: "2026",
     src: "/assets/creative/photography/night-street-lookbook.jpg",
     width: 1500,
@@ -980,8 +1286,8 @@ export const CREATIVE_PHOTOGRAPHY: CreativePhotoItem[] = [
   },
   {
     id: "photo-broadcast-desk",
-    title: "Live Event Production",
-    label: "Live Event Production",
+    title: "Live Event Production & Coverage",
+    label: "Photography & Live Production",
     year: "2026",
     src: "/assets/creative/photography/broadcast-production-desk.jpg",
     width: 1500,
@@ -994,7 +1300,8 @@ export const CREATIVE_PROJECTS: CreativeCaseStudyData[] = [
   {
     slug: "visual-identity-systems",
     title: "Web Design Direction",
-    subtitle: "Original websites designed for e-commerce, estates and student productivity.",
+    subtitle:
+      "Original websites designed for e-commerce, bespoke couture, estates, and student productivity.",
     category: "Web Direction",
     year: "2026",
     role: "Designer & Developer",
@@ -1015,13 +1322,13 @@ export const CREATIVE_PROJECTS: CreativeCaseStudyData[] = [
       width: 1440,
       height: 900,
       dropPath: "public/assets/projects/hookedbymel/desktop-clean.png",
-      label: "Hooked by Mel — Live Website",
+      label: "Hooked by Mel Live Website",
     },
     overview:
-      "Websites designed around each product's identity: Hooked by Mel's handmade crochet storefront powered by Cohryn, Saktus for student study tracking, and Estavo for residential estate operations.",
+      "Websites designed around each brand's identity: Hooked by Mel's handmade crochet storefront powered by Cohryn, Neudanii's one-of-one bespoke couture brand site, Saktus for student study tracking, and Estavo for residential estate operations.",
     mediaFrames: [
       {
-        title: "Hooked by Mel — Storefront Design",
+        title: "Hooked by Mel Storefront",
         caption: "Live e-commerce storefront at hookedbymel.co.za",
         layout: "full",
         slot: {
@@ -1034,7 +1341,21 @@ export const CREATIVE_PROJECTS: CreativeCaseStudyData[] = [
         },
       },
       {
-        title: "Saktus — Study OS Dashboard",
+        title: "Neudanii Couture Website",
+        caption:
+          "Editorial one-of-one bespoke couture brand website and archive at neudanii.online",
+        layout: "full",
+        slot: {
+          src: "/assets/projects/neudanii/desktop.png",
+          alt: "Neudanii bespoke couture website desktop screenshot",
+          width: 1440,
+          height: 900,
+          dropPath: "public/assets/projects/neudanii/desktop.png",
+          label: "neudanii.online",
+        },
+      },
+      {
+        title: "Saktus Study OS Dashboard",
         caption:
           "Live Study OS dashboard with timetable, tasks, streaks and spaced-repetition flashcards at saktus.xyz",
         layout: "split-left",
@@ -1048,16 +1369,17 @@ export const CREATIVE_PROJECTS: CreativeCaseStudyData[] = [
         },
       },
       {
-        title: "Estavo — Estate Management SaaS",
-        caption: "Residential estate platform at estavo.co.za",
+        title: "Estavo Manager Finance Dashboard",
+        caption:
+          "Residential estate finance, consolidated ledgers and levy recovery at estavo.co.za",
         layout: "split-right",
         slot: {
-          src: "/assets/projects/estavo/desktop.png",
-          alt: "Estavo desktop landing design",
-          width: 1440,
-          height: 900,
-          dropPath: "public/assets/projects/estavo/desktop.png",
-          label: "estavo.co.za",
+          src: "/assets/projects/estavo/finance-dashboard.jpg",
+          alt: "Estavo Manager Portal finance dashboard",
+          width: 1919,
+          height: 909,
+          dropPath: "public/assets/projects/estavo/finance-dashboard.jpg",
+          label: "Estavo Finance Dashboard",
         },
       },
     ],
@@ -1121,12 +1443,13 @@ export const CREATIVE_PROJECTS: CreativeCaseStudyData[] = [
   },
   {
     slug: "motion-digital-direction",
-    title: "DJing, Modelling & Production",
-    subtitle: "Amapiano DJ sets, modelling for a friend's fashion brand and live event production.",
+    title: "DJing, Modelling & Photography",
+    subtitle:
+      "Amapiano DJ sets, fashion lookbook modelling, and event photography. Open for bookings.",
     category: "Photography & Culture",
     year: "2026",
-    role: "DJ, Model & Visual Director",
-    tools: ["DJ · Amapiano", "Fashion Lookbooks", "Live Events"],
+    role: "DJ, Model & Photographer",
+    tools: ["Amapiano DJ", "Fashion Modelling", "Event Photography"],
     palette: {
       bg: "#0B160F",
       surface: "#122419",
@@ -1139,14 +1462,14 @@ export const CREATIVE_PROJECTS: CreativeCaseStudyData[] = [
     aspectLabel: "3:4 Frame",
     coverSlot: {
       src: "/assets/creative/photography/bronze-doors-profile.jpg",
-      alt: "Bryson Mabilo modelling for a friend's fashion brand",
+      alt: "Bryson Mabilo fashion lookbook modelling portrait",
       width: 1500,
       height: 2000,
       dropPath: "public/assets/creative/photography/bronze-doors-profile.jpg",
       label: "Fashion Modelling",
     },
     overview:
-      "Amapiano DJ performances, lookbook modelling for a friend's fashion brand and live AV production behind the scenes.",
+      "Amapiano DJ sets, fashion lookbook modelling, and live event photography and production. Available for bookings, brand campaigns, and event coverage.",
     mediaFrames: [
       {
         title: "Amapiano DJ",

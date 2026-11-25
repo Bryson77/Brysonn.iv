@@ -10,7 +10,7 @@
 
 :root {
   /* Surface palettes */
-  --home-bg: #fafaf7;
+  --home-bg: #ffffff;
   --home-ink: #111111;
   --home-muted: #5c5c57;
   --home-rule: rgba(17, 17, 17, 0.12);
@@ -157,7 +157,7 @@ body {
   left: 16px;
   z-index: 100;
   background: #111111;
-  color: #fafaf7;
+  color: #ffffff;
   padding: 10px 16px;
   font-size: 13px;
   font-weight: 500;

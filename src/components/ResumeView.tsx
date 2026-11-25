@@ -1,13 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { Download, Printer } from "lucide-react";
-import { DEV_PRODUCTS, DEV_TECH_GROUPS, OWNER } from "@/data/portfolio";
+import { ArrowUpRight, Download, Printer } from "lucide-react";
+import {
+  CREDENTIALS,
+  DEV_PRODUCTS,
+  DEV_TECH_GROUPS,
+  OWNER,
+} from "@/data/portfolio";
+import { resolveMediaUrl } from "@/lib/media";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNavigation } from "@/components/SiteNavigation";
 
 export function ResumeView({ hasPdf }: { hasPdf: boolean }) {
   return (
-    <div className="min-h-dvh bg-[#FAFAF7] text-[#111111]">
+    <div className="min-h-dvh bg-[#FFFFFF] text-[#111111]">
       <SiteNavigation variant="home" />
 
       <main
@@ -25,7 +32,7 @@ export function ResumeView({ hasPdf }: { hasPdf: boolean }) {
               <a
                 href={OWNER.resume.pdfPath}
                 download="Bryson-Mabilo-Resume.pdf"
-                className="type-button inline-flex items-center gap-2 bg-[#111111] px-5 py-2.5 text-[#FAFAF7] transition-colors hover:bg-[#0F4C5C]"
+                className="type-button inline-flex items-center gap-2 bg-[#111111] px-5 py-2.5 text-[#FFFFFF] transition-colors hover:bg-[#0F4C5C]"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>Download PDF</span>
@@ -34,7 +41,7 @@ export function ResumeView({ hasPdf }: { hasPdf: boolean }) {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="type-button inline-flex cursor-pointer items-center gap-2 bg-[#111111] px-5 py-2.5 text-[#FAFAF7] transition-colors hover:bg-[#0F4C5C]"
+                className="type-button inline-flex cursor-pointer items-center gap-2 bg-[#111111] px-5 py-2.5 text-[#FFFFFF] transition-colors hover:bg-[#0F4C5C]"
               >
                 <Printer className="h-4 w-4" aria-hidden="true" />
                 <span>Save / Print Resume PDF</span>
@@ -64,11 +71,10 @@ export function ResumeView({ hasPdf }: { hasPdf: boolean }) {
             <h3 className="type-heading-sm text-[#111111]">Profile</h3>
             <p className="type-supporting mt-3 max-w-2xl text-[#333330]">
               Founder of Cohryn and Estavo, creator of Saktus, and full-stack
-              software developer based in South Africa. Experienced in building
-              and shipping multi-tenant e-commerce infrastructure, residential
-              estate SaaS, relational databases and cloud deployments on
-              Cloudflare and AWS, alongside a separate creative practice under{" "}
-              @{OWNER.handle}.
+              software developer based in South Africa. I build and ship
+              multi-tenant e-commerce infrastructure, residential estate SaaS,
+              relational databases, and cloud deployments on Cloudflare and AWS,
+              alongside a separate creative practice under @{OWNER.handle}.
             </p>
           </section>
 
@@ -80,14 +86,24 @@ export function ResumeView({ hasPdf }: { hasPdf: boolean }) {
               {DEV_PRODUCTS.map((p) => (
                 <div key={p.slug}>
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h4 className="type-subheading text-[#111111]">
-                      {p.name} — {p.role}
-                    </h4>
+                    <div className="flex flex-wrap items-baseline gap-2.5">
+                      <h4 className="type-subheading text-[#111111]">
+                        {p.name} · {p.role}
+                      </h4>
+                      {p.systemLayer ? (
+                        <span className="type-meta border border-[#0F4C5C]/25 bg-[#0F4C5C]/8 px-2 py-0.5 text-[#0F4C5C]">
+                          {p.linkedProject && p.slug === "hooked-by-mel"
+                            ? `${p.systemLayer} · Powered by ${p.linkedProject.name}`
+                            : p.systemLayer}
+                        </span>
+                      ) : null}
+                    </div>
                     <span className="type-meta text-[#5C5C57]">{p.year}</span>
                   </div>
                   <p className="type-caption mt-1.5 max-w-2xl text-[#5C5C57]">
                     {p.summary}
                     {p.secondarySummary ? ` ${p.secondarySummary}` : ""}
+                    {p.tertiarySummary ? ` ${p.tertiarySummary}` : ""}
                   </p>
                 </div>
               ))}
@@ -99,23 +115,66 @@ export function ResumeView({ hasPdf }: { hasPdf: boolean }) {
               Leadership &amp; Background
             </h3>
             <div className="type-caption mt-4 space-y-4 text-[#5C5C57]">
-              <div>
-                <p className="font-medium text-[#111111]">
-                  Marketing &amp; Event Leadership — AWS Student Builder Group
-                  (Tshwane University of Technology)
-                </p>
-                <p className="mt-1">
-                  Contributing to student engagement around cloud computing,
-                  software development and emerging technologies.
-                </p>
+              <div className="flex items-start gap-3.5">
+                <img
+                  src={resolveMediaUrl(
+                    "/assets/credentials/aws-sbg-core-team-badge.png"
+                  )}
+                  alt="AWS Student Builder Group Core Team Member official badge"
+                  width={44}
+                  height={44}
+                  className="h-11 w-11 shrink-0 border border-[#111111]/12 object-cover"
+                />
+                <div>
+                  <p className="font-medium text-[#111111]">
+                    {OWNER.awsRole}, AWS Student Builder Group (Tshwane
+                    University of Technology)
+                  </p>
+                  <p className="mt-1">
+                    Core Team Member contributing to student engagement around
+                    cloud computing, software development and emerging
+                    technologies.
+                  </p>
+                </div>
               </div>
+              {CREDENTIALS.filter((c) => c.kind === "Certification").map(
+                (cert) => (
+                  <div key={cert.id}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <p className="font-medium text-[#111111]">
+                        {cert.title} · {cert.issuer}
+                      </p>
+                      <span className="type-meta text-[#5C5C57]">
+                        {cert.issued}
+                      </span>
+                    </div>
+                    <p className="mt-1">{cert.summary}</p>
+                    {cert.verifyUrl ? (
+                      <div className="no-print mt-1.5 flex flex-wrap gap-4">
+                        <a
+                          href={cert.verifyUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="link-underline inline-flex items-center gap-1 text-[#0F4C5C]"
+                        >
+                          <span>{cert.verifyLabel || "Verify"}</span>
+                          <ArrowUpRight
+                            className="h-3 w-3"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      </div>
+                    ) : null}
+                  </div>
+                )
+              )}
               <div>
                 <p className="font-medium text-[#111111]">
-                  Diploma in Computer Science — Tshwane University of Technology
+                  Diploma in Computer Science, Tshwane University of Technology
                 </p>
                 <p className="mt-1">
-                  Expected course completion: 2028 · Graduation: 2029 · Working
-                  towards AWS Certified Cloud Practitioner · {OWNER.certification}.
+                  Expected course completion: 2028 · Graduation: 2029 ·{" "}
+                  {OWNER.awsStatus}.
                 </p>
               </div>
             </div>
@@ -125,7 +184,7 @@ export function ResumeView({ hasPdf }: { hasPdf: boolean }) {
             <h3 className="type-heading-sm text-[#111111]">
               Technologies &amp; Tools
             </h3>
-            <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-3">
+            <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {DEV_TECH_GROUPS.map((g) => (
                 <div key={g.discipline}>
                   <p className="type-meta text-[#111111]">{g.discipline}</p>
@@ -149,6 +208,18 @@ export function ResumeView({ hasPdf }: { hasPdf: boolean }) {
           </section>
         </article>
       </main>
+
+      <SiteFooter
+        variant="light"
+        scope="developer"
+        id="contact"
+        className="no-print"
+        eyebrow="Let's Connect"
+        heading="Get in Touch"
+        description={[
+          "Open to software development roles, agentic-driven product builds, cloud architecture, and collaborations.",
+        ]}
+      />
     </div>
   );
 }

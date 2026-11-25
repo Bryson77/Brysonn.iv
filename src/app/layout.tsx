@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Serif_Display, Geist, Geist_Mono, Syne } from "next/font/google";
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const dmSerif = DM_Serif_Display({
@@ -33,13 +34,68 @@ export const viewport: Viewport = {
   themeColor: "#000000",
 };
 
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+const bingVerification = process.env.BING_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Bryson Mabilo — Founder & Software Developer",
-    template: "%s — Bryson Mabilo",
+    default: "Bryson Mabilo | Founder & Software Developer",
+    template: "%s | Bryson Mabilo",
   },
   description:
-    "Personal portfolio of Bryson Mabilo — founder of Cohryn and Estavo, creator of Saktus, and full-stack software developer based in South Africa, with a separate creative studio under @brysonn.iv.",
+    "Bryson Mabilo is a software developer and founder focused on agentic-driven development across Cohryn (powering Hooked by Mel), Estavo, and Saktus, with a separate creative studio under @brysonn.iv.",
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Bryson Mabilo | Founder & Software Developer",
+    description:
+      "Bryson Mabilo is a software developer and founder focused on agentic-driven development across Cohryn (powering Hooked by Mel), Estavo, and Saktus, with a separate creative studio under @brysonn.iv.",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    locale: "en_ZA",
+    type: "website",
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Bryson Mabilo | Founder & Software Developer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Bryson Mabilo | Founder & Software Developer",
+    description:
+      "Software developer and founder focused on agentic-driven development across Cohryn, Estavo, and Saktus, plus a creative studio under @brysonn.iv.",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  ...(googleVerification || bingVerification
+    ? {
+        verification: {
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(bingVerification
+            ? { other: { "msvalidate.01": bingVerification } }
+            : {}),
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({

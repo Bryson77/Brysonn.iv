@@ -22,7 +22,7 @@ const SURFACE_STYLES: Record<
   }
 > = {
   home: {
-    wrapper: "border border-[#111111]/15 bg-[#F2F1EC] text-[#111111]",
+    wrapper: "border border-[#111111]/15 bg-[#F5F5F5] text-[#111111]",
     badge: "text-[#0F4C5C]",
     title: "text-[#111111]",
     muted: "text-[#5C5C57]",

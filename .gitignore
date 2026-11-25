@@ -28,8 +28,14 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files
+# env files & local secrets
 .env*
+.dev.vars
+.dev.vars.*
+
+# cloudflare / open-next
+/.open-next/
+/.wrangler/
 
 # vercel
 .vercel

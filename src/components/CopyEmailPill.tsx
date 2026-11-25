@@ -28,7 +28,7 @@ export function CopyEmailPill({ email, tone = "dark" }: CopyEmailPillProps) {
       className={`inline-flex max-w-full items-center gap-2 border p-1.5 ${
         isDark
           ? "border-white/20 bg-black text-white"
-          : "border-[#111111]/20 bg-[#FAFAF7] text-[#111111]"
+          : "border-[#111111]/20 bg-[#FFFFFF] text-[#111111]"
       }`}
     >
       <a
@@ -36,7 +36,7 @@ export function CopyEmailPill({ email, tone = "dark" }: CopyEmailPillProps) {
         className={`inline-flex h-8 w-8 shrink-0 items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
           isDark
             ? "bg-white text-black hover:bg-[#C8A252] focus-visible:outline-[#C8A252]"
-            : "bg-[#111111] text-[#FAFAF7] hover:bg-[#0F4C5C] focus-visible:outline-[#0F4C5C]"
+            : "bg-[#111111] text-[#FFFFFF] hover:bg-[#0F4C5C] focus-visible:outline-[#0F4C5C]"
         }`}
         aria-label={`Email ${email}`}
       >

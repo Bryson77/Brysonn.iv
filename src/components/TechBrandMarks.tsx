@@ -4,17 +4,21 @@ export type TechId =
   | "react"
   | "nextjs"
   | "typescript"
+  | "javascript"
   | "tailwindcss"
   | "expo"
   | "yoco"
   | "supabase"
   | "postgresql"
   | "mysql"
+  | "sql"
   | "java"
   | "aws"
   | "cloudflare"
   | "resend"
-  | "docker"
+  | "api"
+  | "webhook"
+  | "architecture"
   | "git"
   | "github"
   | "ai";
@@ -95,6 +99,14 @@ export function TechBrandMark({
           <rect x="2.5" y="2.5" width="19" height="19" rx="2.5" stroke="currentColor" strokeWidth="1.5" />
           <path d="M6.5 11.2H11.5M9 11.2V17.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" />
           <path d="M17.2 12.1C16.6 11.4 15.7 11.1 14.8 11.2C13.6 11.3 13 12 13 12.9C13 14.5 17.5 13.8 17.5 15.9C17.5 17 16.5 17.6 15.2 17.6C14.1 17.6 13.2 17.2 12.6 16.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+    case "javascript":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className} {...props}>
+          <rect x="2.5" y="2.5" width="19" height="19" rx="2.5" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M10.5 11.2V15.8C10.5 16.9 9.8 17.6 8.7 17.6C7.9 17.6 7.3 17.2 6.9 16.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M17.4 12.1C16.8 11.4 15.9 11.1 15 11.2C13.8 11.3 13.2 12 13.2 12.9C13.2 14.5 17.7 13.8 17.7 15.9C17.7 17 16.7 17.6 15.4 17.6C14.3 17.6 13.4 17.2 12.8 16.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
       );
     case "tailwindcss":
@@ -184,11 +196,39 @@ export function TechBrandMark({
           <path d="M4 7L12 13L20 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
-    case "docker":
+    case "sql":
       return (
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className} {...props}>
-          <path d="M3 13.5H20.2C20.7 13.5 21.1 13.9 20.9 14.5C20.2 17.4 17.2 19 12.6 19C7.6 19 3.9 17.2 3 13.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-          <path d="M6 10.5H8.5V13.5H6V10.5ZM9.5 10.5H12V13.5H9.5V10.5ZM13 10.5H15.5V13.5H13V10.5ZM9.5 7H12V10H9.5V7Z" stroke="currentColor" strokeWidth="1.3" />
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M3.5 9.5H20.5M9.5 9.5V19.5" stroke="currentColor" strokeWidth="1.4" />
+          <path d="M12.5 13L15 14.5L12.5 16M16 16H18" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "api":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className} {...props}>
+          <circle cx="5.5" cy="12" r="2.5" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="18.5" cy="12" r="2.5" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M8 12H16M13.5 9.5L16 12L13.5 14.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M10.5 6.5H13.5M10.5 17.5H13.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+      );
+    case "webhook":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className} {...props}>
+          <circle cx="12" cy="5.5" r="2.25" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="6.5" cy="17.5" r="2.25" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="17.5" cy="17.5" r="2.25" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M10.7 7.4L7.7 15.5M13.3 7.4L16.3 15.5M8.8 17.5H15.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+    case "architecture":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className} {...props}>
+          <rect x="8.5" y="3.5" width="7" height="4.5" rx="1" stroke="currentColor" strokeWidth="1.5" />
+          <rect x="3.5" y="15.5" width="6.5" height="5" rx="1" stroke="currentColor" strokeWidth="1.5" />
+          <rect x="14" y="15.5" width="6.5" height="5" rx="1" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M12 8V11.5M6.75 15.5V11.5H17.25V15.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
     case "git":

@@ -33,12 +33,12 @@ export const ALLOW_AI_TRAINING_CRAWLERS = true;
  * Update only when page content materially changes.
  */
 export const CONTENT_LAST_MODIFIED = {
-  home: "2026-11-25",
+  home: "2026-12-03",
   about: "2026-11-25",
   developer: "2026-11-25",
-  developerProject: "2026-11-25",
+  developerProject: "2026-12-03",
   creative: "2026-11-25",
-  creativeProject: "2026-11-25",
+  creativeProject: "2026-12-03",
   contact: "2026-11-25",
   resume: "2026-11-25",
 } as const;
@@ -141,7 +141,7 @@ export function buildPersonSchema() {
     image: absoluteAssetUrl(PORTRAIT_ASSETS.homeHero.src || "/assets/portraits/bryson-hero.jpg"),
     jobTitle: "Founder & Computer Science Student",
     description:
-      "South African founder and computer science student focused on agentic-driven development, multi-tenant SaaS, e-commerce infrastructure, relational databases, and cloud deployments across Cohryn, Estavo, and Saktus.",
+      "South African founder and computer science student focused on agentic-driven development, multi-tenant SaaS, e-commerce infrastructure, relational databases, and cloud deployments across Cohryn, Hooked by Mel, Estavo, Saktus, and Neudanii.",
     email: `mailto:${OWNER.contactEmail}`,
     address: {
       "@type": "PostalAddress",
@@ -229,7 +229,7 @@ export function buildHomeGraph() {
         url: canonicalUrl("/"),
         name: "Bryson Mabilo | Founder & Computer Science Student",
         description:
-          "Computer science student and founder focused on agentic-driven development across Cohryn, Hooked by Mel, Estavo, and Saktus, alongside a creative studio under @brysonn.iv.",
+          "Computer science student and founder focused on agentic-driven development across Cohryn, Hooked by Mel, Estavo, Saktus, and Neudanii, alongside a creative studio under @brysonn.iv.",
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": PERSON_ID },
         inLanguage: "en-ZA",

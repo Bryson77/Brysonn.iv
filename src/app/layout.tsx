@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     template: "%s | Bryson Mabilo",
   },
   description:
-    "Bryson Mabilo is a computer science student and founder focused on agentic-driven development across Cohryn (powering Hooked by Mel), Estavo, and Saktus, with a separate creative studio under @brysonn.iv.",
+    "Bryson Mabilo is a computer science student and founder focused on agentic-driven development across Cohryn (powering Hooked by Mel), Estavo, Saktus, and Neudanii, with a separate creative studio under @brysonn.iv.",
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Bryson Mabilo | Founder & Computer Science Student",
     description:
-      "Bryson Mabilo is a computer science student and founder focused on agentic-driven development across Cohryn (powering Hooked by Mel), Estavo, and Saktus, with a separate creative studio under @brysonn.iv.",
+      "Bryson Mabilo is a computer science student and founder focused on agentic-driven development across Cohryn (powering Hooked by Mel), Estavo, Saktus, and Neudanii, with a separate creative studio under @brysonn.iv.",
     url: SITE_URL,
     siteName: SITE_NAME,
     locale: "en_ZA",
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Bryson Mabilo | Founder & Computer Science Student",
     description:
-      "Computer science student and founder focused on agentic-driven development across Cohryn, Estavo, and Saktus, plus a creative studio under @brysonn.iv.",
+      "Computer science student and founder focused on agentic-driven development across Cohryn, Hooked by Mel, Estavo, Saktus, and Neudanii, plus a creative studio under @brysonn.iv.",
     images: [DEFAULT_OG_IMAGE],
   },
   robots: {

@@ -48,10 +48,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const developerProjectPages: MetadataRoute.Sitemap = DEV_PRODUCTS.map(
     (product) => {
-      const images = product.screens
-        .map((screen) => screen.slot.src)
-        .filter((src): src is string => Boolean(src))
-        .map((src) => absoluteAssetUrl(src));
+      const images = [
+        ...new Set(
+          product.screens
+            .map((screen) => screen.slot.src)
+            .filter((src): src is string => Boolean(src))
+            .map((src) => absoluteAssetUrl(src))
+        ),
+      ];
 
       return {
         url: canonicalUrl(`/developer/${product.slug}`),
@@ -66,11 +70,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const creativeProjectPages: MetadataRoute.Sitemap = CREATIVE_PROJECTS.map(
     (project) => {
       const images = [
-        project.coverSlot.src,
-        ...project.mediaFrames.map((frame) => frame.slot.src),
-      ]
-        .filter((src): src is string => Boolean(src))
-        .map((src) => absoluteAssetUrl(src));
+        ...new Set(
+          [
+            project.coverSlot.src,
+            ...project.mediaFrames.map((frame) => frame.slot.src),
+          ]
+            .filter((src): src is string => Boolean(src))
+            .map((src) => absoluteAssetUrl(src))
+        ),
+      ];
 
       return {
         url: canonicalUrl(`/creative/${project.slug}`),

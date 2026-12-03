@@ -25,9 +25,9 @@
 - **`src/app/robots.ts` (`/robots.txt`):**
   - Explicitly allows search discovery and user-retrieval crawlers: `Googlebot`, `Bingbot`, `Applebot`, `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`, plus wildcard `*` (`Allow: /`, `Disallow: /api/`).
   - Separately governs AI model-training crawlers (`GPTBot`, `ClaudeBot`, `Google-Extended`) via `ALLOW_AI_TRAINING_CRAWLERS` in `src/lib/seo.ts` (currently `true` to preserve default open posture without silently opting out; flipping to `false` blocks training crawlers independently of Search).
-  - Publishes `Sitemap: https://brysonmabilo.site/sitemap.xml` and `Host: https://brysonmabilo.site`.
+  - Publishes `Sitemap: https://brysonmabilo.site/sitemap.xml` following RFC 9309 (omitting non-standard `Host:` directives).
 - **`src/app/sitemap.ts` (`/sitemap.xml`):**
-  - Dynamically generates the 14 canonical public URLs with accurate `<lastmod>` dates and image sitemap entries on `/developer/[slug]` and `/creative/[slug]`. Excludes `/api/*` and query-parameter routes.
+  - Dynamically generates the 15 canonical public URLs with accurate `<lastmod>` dates and deduplicated image sitemap entries on `/developer/[slug]` and `/creative/[slug]`. Excludes `/api/*` and query-parameter routes.
 - **`src/app/llms.txt/route.ts` (`/llms.txt`):**
   - Statically generated (`force-static`) `text/markdown; charset=utf-8` directory following `llmstxt.org`, sourced directly from verified `src/data/portfolio.ts` data (Home, Developer, About, Creative, Resume, Contact, Cohryn, Hooked by Mel, Estavo, Saktus, Neudanii, skills, credentials, and public profiles).
 
@@ -61,6 +61,7 @@
   - `src/app/opengraph-image.png`, `src/app/twitter-image.png`, `public/assets/brand/og-cover.png`
   - `scripts/validate-seo.mjs`
   - `scripts/submit-indexnow.mjs`
+  - `public/bce09c4e86f3444cef1f0861e9c97ad5.txt` (IndexNow verification key)
   - `seo-audit.md`, `seo-implementation.md`, `seo-validation.md`, `seo-monitoring.md`
 - **Modified:**
   - `next.config.ts`, `.env.example`, `package.json`

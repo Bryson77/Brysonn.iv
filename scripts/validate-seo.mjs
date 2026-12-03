@@ -100,6 +100,12 @@ async function main() {
     else fail(`robots.txt missing ${token}`);
   }
 
+  if (!/^Host:/im.test(robots.text)) {
+    pass("robots.txt omits non-standard Host directive");
+  } else {
+    fail("robots.txt still contains non-standard Host directive");
+  }
+
   // 2. sitemap.xml
   const sitemap = await fetchText("/sitemap.xml");
   if (sitemap.status === 200) pass("/sitemap.xml returns HTTP 200");
@@ -123,6 +129,17 @@ async function main() {
     pass("sitemap.xml has accurate <lastmod> per entry and excludes /api/");
   } else {
     fail("sitemap.xml <lastmod> count mismatch or contains /api/");
+  }
+
+  const urlBlocks = [...sitemap.text.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0]);
+  const duplicateImageUrls = urlBlocks.filter((block) => {
+    const imgs = [...block.matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map((m) => m[1]);
+    return imgs.length !== new Set(imgs).size;
+  });
+  if (duplicateImageUrls.length === 0) {
+    pass("sitemap.xml has zero duplicate <image:loc> per URL");
+  } else {
+    fail(`sitemap.xml has duplicate <image:loc> in ${duplicateImageUrls.length} URL block(s)`);
   }
 
   // 3. llms.txt

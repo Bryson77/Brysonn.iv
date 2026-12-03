@@ -16,6 +16,7 @@ const PUBLIC_PATHS = [
   "/developer/hooked-by-mel",
   "/developer/estavo",
   "/developer/saktus",
+  "/developer/neudanii",
   "/creative",
   "/creative/visual-identity-systems",
   "/creative/editorial-print-posters",
